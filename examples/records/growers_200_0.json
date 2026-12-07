@@ -36,11 +36,5 @@
       "listId": "com.iso.3166-1.alpha2"
     },
     "countryName": "Netherlands"
-  },
-  "suppliers": [
-    "at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001"
-  ],
-  "contractors": [
-    "at://did:example:farm/nl.agroconnect.ecrop.contractor/3lcontractor1"
-  ]
+  }
 }

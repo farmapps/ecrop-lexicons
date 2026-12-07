@@ -4,13 +4,13 @@
   "defs": {
     "main": {
       "type": "permission-set",
-      "title": "eCrop grower",
+      "title": "eCrop farm",
       "title:lang": {
-        "nl": "eCrop teler"
+        "nl": "eCrop bedrijf"
       },
-      "detail": "Manage your farm data, your suppliers and contractors and your footprint declarations, and decide which contractors, suppliers and chain partners can access them.",
+      "detail": "Manage the farm's eCrop data and footprint declarations, create their spaces and set which roles can access them.",
       "detail:lang": {
-        "nl": "Beheer je bedrijfsgegevens, je leveranciers en loonwerkers en je footprintverklaringen, en bepaal welke loonwerkers, leveranciers en ketenpartners er toegang toe hebben."
+        "nl": "Beheer de eCrop-gegevens en footprintverklaringen van het bedrijf, maak de ruimtes ervoor aan en bepaal welke rollen er toegang toe hebben."
       },
       "permissions": [
         {

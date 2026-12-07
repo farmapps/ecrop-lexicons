@@ -8,9 +8,9 @@
       "title:lang": {
         "nl": "eCrop footprintverklaringen (alleen lezen)"
       },
-      "detail": "Read the footprint declarations growers have shared with you.",
+      "detail": "Read the footprint declarations farms have shared with you.",
       "detail:lang": {
-        "nl": "Lees de footprintverklaringen die telers met je hebben gedeeld."
+        "nl": "Lees de footprintverklaringen die bedrijven met je hebben gedeeld."
       },
       "permissions": [
         {

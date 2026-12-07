@@ -57,7 +57,7 @@ negative "wrong geometry union"  plotFeatureTopLevel_200_rfc7946 '.geometry["$ty
 negative "ring too short"        plotFeatureTopLevel_200_rfc7946 '.geometry.coordinates[0].positions |= .[0:3]'
 negative "missing required relation" plot_200 'del(.grower)'
 negative "relation not an AT-URI"     taskRequest '.plot = "https://example.com/plots/1"'
-negative "association not an array"   growers_200_0 '.suppliers = .suppliers[0]'
+negative "relation as array"          plot_200 '.grower = [.grower]'
 negative "feature plot not an AT-URI" plotFeatureTopLevel_200_rfc7946 '.plot = "e7f8a9b0-1c2d-3e4f-5a6b-7c8d9e0f1a2b"'
 
 # Negative: invalid space / permission set lexicons must be rejected by goat lex lint.

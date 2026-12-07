@@ -58,18 +58,21 @@ RECORD_EXTRA_PROPERTIES = {
 }
 
 # ---------------------------------------------------------------- spaces and permission sets
-# Proposal, see docs/spaces-proposal.md. Every record type is placed either in a space type or in the
-# public repo; generation fails when a (new) record type is not placed, so the choice is always explicit.
+# Proposal, see docs/spaces-proposal.md: a farm is an Atmosphere Group (org.atgrp, https://www.atmospheregroups.org)
+# and the space types below are its eCrop modality spaces. Every record type is placed either in a space type or in
+# the public repo; generation fails when a (new) record type is not placed, so the choice is always explicit.
 
-PUBLIC_RECORDS = []  # record types for the public repo; for now none, everything is kept in the grower's space
+PUBLIC_RECORDS = []  # record types for the public repo; none, presence is org.atgrp.about / org.atgrp.declaration
 
 SPACES = {  # space type name -> declaration (collections are record names)
     "farm": {
-        "description": "The operational eCrop data of one grower (farm): the grower and the suppliers and contractors "
-                       "the grower works with, production locations, plots and their geometry, crops, tasks and "
-                       "inbound deliveries. The space authority is the grower's DID "
-                       "(skey 'self'), or a dedicated DID per farm. Contractors and suppliers are members that write "
-                       "tasks and inbound deliveries into their own repo in the grower's space.",
+        "description": "The operational eCrop data of one farm: the grower and the suppliers and contractors the farm "
+                       "works with, production locations, plots and their geometry, crops, tasks and inbound "
+                       "deliveries. A modality space of the farm's Atmosphere Group (org.atgrp): the space authority "
+                       "is the farm's group DID, skey 'self', and access is granted per role by an org.atgrp.policy "
+                       "(e.g. contractor read+write, supplier write). Farm-owned records are written by the group "
+                       "account; contractors and suppliers write tasks and inbound deliveries into their own repo in "
+                       "the space. Without a group host: the grower's own DID with a com.atproto.memberspace.policy.",
         "key": "any",
         "title": "eCrop farm data",
         "title:lang": {"nl": "eCrop bedrijfsgegevens"},
@@ -77,11 +80,11 @@ SPACES = {  # space type name -> declaration (collections are record names)
                         "inboundDeliveryByGrower", "inboundDeliveryBySupplier"],
     },
     "footprint": {
-        "description": "Footprint declarations of one grower, shared with chain partners such as buyers and "
-                       "certifiers. Separate from the farm space because reading a space is all-or-nothing: readers "
-                       "of declarations do not get access to the operational farm data. The space authority is the "
-                       "grower's DID; use skey 'self' for one space shared with all chain partners, or the DID of a "
-                       "recipient for a space per recipient.",
+        "description": "Footprint declarations of one farm, shared with chain partners such as buyers and certifiers. "
+                       "A modality space of the farm's Atmosphere Group, separate from the farm space because reading "
+                       "a space is all-or-nothing: chain partners do not get access to the operational farm data. "
+                       "Use skey 'self' for one space shared with all chain partners, or the DID of a recipient for a "
+                       "space per recipient (unlisted in the group's space index).",
         "key": "any",
         "title": "eCrop footprint declarations",
         "title:lang": {"nl": "eCrop footprintverklaringen"},
@@ -89,15 +92,16 @@ SPACES = {  # space type name -> declaration (collections are record names)
     },
 }
 
-# Permission sets per actor role of the eCrop API. Collections are record names, spaceType a SPACES name.
+# Permission sets. Collections are record names, spaceType a SPACES name. Group membership itself is managed with the
+# org.atgrp permission sets (e.g. org.atgrp.authManageMembers), which an app requests next to these.
 PERMISSION_SETS = {
     "authGrower": {
-        "title": "eCrop grower",
-        "title:lang": {"nl": "eCrop teler"},
-        "detail": "Manage your farm data, your suppliers and contractors and your footprint declarations, and decide "
-                  "which contractors, suppliers and chain partners can access them.",
-        "detail:lang": {"nl": "Beheer je bedrijfsgegevens, je leveranciers en loonwerkers en je footprintverklaringen, "
-                               "en bepaal welke loonwerkers, leveranciers en ketenpartners er toegang toe hebben."},
+        "title": "eCrop farm",
+        "title:lang": {"nl": "eCrop bedrijf"},
+        "detail": "Manage the farm's eCrop data and footprint declarations, create their spaces and set which roles "
+                  "can access them.",
+        "detail:lang": {"nl": "Beheer de eCrop-gegevens en footprintverklaringen van het bedrijf, maak de ruimtes "
+                               "ervoor aan en bepaal welke rollen er toegang toe hebben."},
         "permissions": [
             {"resource": "space", "spaceType": "farm", "authority": "self", "manage": ["create", "update"]},
             {"resource": "space", "spaceType": "footprint", "authority": "self", "manage": ["create", "update"]},
@@ -106,8 +110,8 @@ PERMISSION_SETS = {
     "authFootprintReader": {
         "title": "eCrop footprint declarations (read only)",
         "title:lang": {"nl": "eCrop footprintverklaringen (alleen lezen)"},
-        "detail": "Read the footprint declarations growers have shared with you.",
-        "detail:lang": {"nl": "Lees de footprintverklaringen die telers met je hebben gedeeld."},
+        "detail": "Read the footprint declarations farms have shared with you.",
+        "detail:lang": {"nl": "Lees de footprintverklaringen die bedrijven met je hebben gedeeld."},
         "permissions": [
             {"resource": "space", "spaceType": "footprint", "authority": "*", "action": ["read"]},
         ],
@@ -678,6 +682,15 @@ def derive_relations(spec):
     return relations
 
 
+# Derived relations that are left out, with the reason (record, property).
+EXCLUDED_RELATIONS = {
+    # The supplier-grower and contractor-grower associations (/suppliers/{s}/growers, /contractors/{c}/growers) are
+    # represented by org.atgrp.membership records with a supplier or contractor role in the farm group, see
+    # docs/spaces-proposal.md. Keeping them as relations too would give two sources of truth.
+    ("grower", "suppliers"): "org.atgrp.membership with the supplier role",
+    ("grower", "contractors"): "org.atgrp.membership with the contractor role",
+}
+
 # Relations that are not expressed by nested API paths: record -> {property: (parent, is_array, required, description)}.
 EXTRA_RELATIONS = {
     "plotFeature": {
@@ -730,7 +743,8 @@ def main(spec_path, out_dir):
             f"A {rec} record (OpenAPI schema {schema_name})."
         body["properties"].update(RECORD_EXTRA_PROPERTIES.get(rec, {}))
         rec_relations = {prop: (parent, is_array, required, paths, None)
-                         for prop, (parent, is_array, required, paths) in relations.get(rec, {}).items()}
+                         for prop, (parent, is_array, required, paths) in relations.get(rec, {}).items()
+                         if (rec, prop) not in EXCLUDED_RELATIONS}
         rec_relations.update({prop: (parent, is_array, required, [], desc)
                               for prop, (parent, is_array, required, desc) in EXTRA_RELATIONS.get(rec, {}).items()})
         for prop, (parent, is_array, required, paths, rel_desc) in rec_relations.items():

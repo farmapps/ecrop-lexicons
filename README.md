@@ -11,7 +11,8 @@ atproto Lexicons for the [AgroConnect eCrop API](https://github.com/AgroConnectN
 | `nl.agroconnect.ecrop.farm` `.footprint` | Space type declarations (proposal). |
 | `nl.agroconnect.ecrop.authGrower` `.authFootprintReader` | Permission sets (proposal). |
 
-The space types and permission sets are a proposal, see [docs/spaces-proposal.md](docs/spaces-proposal.md).
+The space types and permission sets are a proposal, see [docs/spaces-proposal.md](docs/spaces-proposal.md): a farm
+is an [Atmosphere Group](https://www.atmospheregroups.org) and these are its eCrop spaces.
 
 Def names are the OpenAPI schema names in lowerCamelCase (`MeasureType` → `#measureType`).
 
@@ -78,7 +79,6 @@ explicit relation properties on the records. Each one holds the AT-URI (`format:
 | `inboundDeliveryBySupplier` | `supplier`, `grower` | required |
 | `task` | `grower` | required |
 | `task` | `plot`, `crop`, `productionLocation`, `contractor` | optional, depending on the path the task was registered through |
-| `grower` | `suppliers`, `contractors` | optional arrays (associations) |
 | `plotFeature` | `plot` | optional, declared by hand (see below) |
 
 Derivation rules (`derive_relations` in the generator):
@@ -90,6 +90,10 @@ Derivation rules (`derive_relations` in the generator):
   AT-URI named after the parent.
 - **Required or optional.** A single relation is required when the parent appears in every path of the resource.
 - Each relation's description lists the paths it was derived from. New upstream paths are picked up on regeneration.
+- **Excluded.** `EXCLUDED_RELATIONS` leaves derived relations out. `grower.suppliers` and `grower.contractors`
+  (from `/suppliers/{s}/growers` and `/contractors/{c}/growers`) are excluded: in the
+  [spaces proposal](docs/spaces-proposal.md) these associations are `org.atgrp.membership` records with a supplier or
+  contractor role in the farm's Atmosphere Group.
 
 `plotFeature.plot` is not derived from a nested path. It replaces the OpenAPI `properties.plotId`, the plot's
 server-assigned id, which does not exist in the records (a plot is identified by its AT-URI). As upstream, the
