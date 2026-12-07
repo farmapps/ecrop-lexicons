@@ -1350,6 +1350,11 @@
           "ref": "#codeType",
           "description": "The land use category of this plot.\nCode list: nl.agroconnect.codelist.cl961. Possible values: ARL (Arable Land), GRL (Grassland), FLL (Fallow Land) and NTA (Natural Area)."
         },
+        "cropCode": {
+          "type": "ref",
+          "ref": "#codeType",
+          "description": "Code of the crop which is (planned to be) grown on the plot."
+        },
         "greenhouseLocation": {
           "type": "ref",
           "ref": "#greenhouseLocationDetails"
@@ -1434,6 +1439,11 @@
           "type": "ref",
           "ref": "#codeType",
           "description": "The land use category of this plot.\nCode list: nl.agroconnect.codelist.cl961. Possible values: ARL (Arable Land), GRL (Grassland), FLL (Fallow Land) and NTA (Natural Area)."
+        },
+        "cropCode": {
+          "type": "ref",
+          "ref": "#codeType",
+          "description": "Code of the crop which is (planned to be) grown on the plot."
         },
         "greenhouseLocation": {
           "type": "ref",
@@ -1534,6 +1544,14 @@
         "note": {
           "type": "string",
           "description": "Optional free-text note about the task."
+        },
+        "plots": {
+          "type": "array",
+          "description": "The plots the task concerns. To be used when a task is registered on farm (grower) level and concerns multiple plots, for instance by a contractor (POST/PUT /contractors/.../growers/.../tasks). The plots are identified by their thirdPartyIds. Not used when the task is registered on a plot: the plot is then part of the URI.",
+          "items": {
+            "type": "ref",
+            "ref": "#plotDetails"
+          }
         }
       }
     },
@@ -1581,6 +1599,14 @@
         "note": {
           "type": "string",
           "description": "Optional free-text note about the task."
+        },
+        "plots": {
+          "type": "array",
+          "description": "The plots the task concerns. To be used when a task is registered on farm (grower) level and concerns multiple plots, for instance by a contractor (POST/PUT /contractors/.../growers/.../tasks). The plots are identified by their thirdPartyIds. Not used when the task is registered on a plot: the plot is then part of the URI.",
+          "items": {
+            "type": "ref",
+            "ref": "#plotDetails"
+          }
         }
       }
     },

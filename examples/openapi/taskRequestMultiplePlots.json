@@ -1,0 +1,122 @@
+{
+  "thirdPartyIds": [
+    {
+      "content": "27610",
+      "schemeId": "com.my-mps.codelist.registratienummer"
+    }
+  ],
+  "name": "Spraying task on two plots",
+  "startDateTime": "2025-03-12T08:30:00+02:00",
+  "endDateTime": "2025-03-12T11:10:00+02:00",
+  "status": "COMPLETED",
+  "note": "Both plots sprayed in one go (wind force 2).",
+  "plots": [
+    {
+      "thirdPartyIds": [
+        {
+          "content": "A342_1_6",
+          "schemeId": "com.my-mps.codelist.kasnummer"
+        }
+      ],
+      "name": "Tuin1, perceel6",
+      "startDate": "2024-01-12",
+      "endDate": "2024-12-14",
+      "type": "CROPFIELD",
+      "area": {
+        "content": 6000,
+        "unitCode": {
+          "content": "MTK",
+          "listId": "nl.agroconnect.codelist.cl020"
+        }
+      },
+      "regularOrOrganic": {
+        "content": "REGULAR",
+        "listId": "nl.agroconnect.codelist.cl015"
+      },
+      "localSoilType": {
+        "content": "CLAY",
+        "listId": "nl.agroconnect.codelist.cl405"
+      },
+      "regulatorySoilType": {
+        "content": "CLAY",
+        "listId": "nl.agroconnect.codelist.cl405"
+      },
+      "landUseCategory": {
+        "content": "ARL",
+        "listId": "nl.agroconnect.codelist.cl961"
+      },
+      "country": {
+        "content": "NL",
+        "listId": "com.iso.3166-1.alpha2"
+      }
+    },
+    {
+      "thirdPartyIds": [
+        {
+          "content": "A342_1_7",
+          "schemeId": "com.my-mps.codelist.kasnummer"
+        }
+      ],
+      "name": "Tuin1, perceel7",
+      "startDate": "2024-02-01",
+      "endDate": "2024-11-30",
+      "type": "CROPFIELD",
+      "area": {
+        "content": 4200,
+        "unitCode": {
+          "content": "MTK",
+          "listId": "nl.agroconnect.codelist.cl020"
+        }
+      },
+      "regularOrOrganic": {
+        "content": "REGULAR",
+        "listId": "nl.agroconnect.codelist.cl015"
+      },
+      "localSoilType": {
+        "content": "CLAY",
+        "listId": "nl.agroconnect.codelist.cl405"
+      },
+      "regulatorySoilType": {
+        "content": "CLAY",
+        "listId": "nl.agroconnect.codelist.cl405"
+      },
+      "landUseCategory": {
+        "content": "ARL",
+        "listId": "nl.agroconnect.codelist.cl961"
+      },
+      "country": {
+        "content": "NL",
+        "listId": "com.iso.3166-1.alpha2"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "thirdPartyIds": [
+        {
+          "content": "27610-1",
+          "schemeId": "com.my-mps.codelist.operatienummer"
+        }
+      ],
+      "name": "Spraying operation",
+      "startDateTime": "2025-03-12T08:30:00+02:00",
+      "endDateTime": "2025-03-12T11:10:00+02:00",
+      "type": {
+        "content": "SPRAYING",
+        "listId": "nl.agroconnect.codelist.cl127"
+      },
+      "technique": {
+        "content": "SPRAYING",
+        "listId": "nl.agroconnect.codelist.cl302"
+      },
+      "status": "COMPLETED",
+      "area": {
+        "content": 10200,
+        "unitCode": {
+          "content": "MTK",
+          "listId": "nl.agroconnect.codelist.cl020"
+        }
+      }
+    }
+  ]
+}

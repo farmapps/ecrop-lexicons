@@ -60,6 +60,8 @@ each field's description ("OpenAPI property name: …"):
 - Primitive and enum schemas (`dateType`, `plotType`, …) are named `string` / `integer` defs, referenced with `ref`.
 - `nullable` is kept only on required fields (`plotFeature.geometry`). Optional + nullable is redundant in Lexicon.
 - `uniqueItems` and string `pattern` cannot be expressed in Lexicon.
+- Record properties that are not in the OpenAPI document are added through `RECORD_EXTRA_PROPERTIES` in the
+  generator: `plot.source`, an optional blob with the raw remote party response the record was extracted from.
 
 ## Tools
 

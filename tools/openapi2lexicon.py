@@ -49,6 +49,14 @@ RECORDS = {  # record lexicon name -> OpenAPI schema used as record body
     "footprintDeclaration": "FootprintDeclaration",
 }
 
+# Record properties that are not in the OpenAPI document (record name -> extra properties).
+RECORD_EXTRA_PROPERTIES = {
+    "plot": {
+        "source": {"type": "blob", "accept": ["application/json", "application/xml"], "maxSize": 10000000,
+                   "description": "Raw remote party response this record was extracted from."},
+    },
+}
+
 SCALE_FACTOR = {
     "type": "integer",
     "description": "Power of 10 exponent to apply to the integer value(s) of this object: "
@@ -522,6 +530,7 @@ def main(spec_path, out_dir):
         body = conv.named(schema_name, nsid)
         desc = body.pop("description", None) or conv.describe(conv.schemas[schema_name]) or \
             f"A {rec} record (OpenAPI schema {schema_name})."
+        body["properties"].update(RECORD_EXTRA_PROPERTIES.get(rec, {}))
         main_def = {"type": "record", "description": desc, "key": "tid", "record": body}
         written.append(write(out_dir, lexicon(nsid, {"main": main_def})))
     for p in written:

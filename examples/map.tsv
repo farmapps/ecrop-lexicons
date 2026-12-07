@@ -25,3 +25,5 @@ productionLocations_200	nl.agroconnect.ecrop.productionLocation
 crops_200	nl.agroconnect.ecrop.crop
 plots_200	nl.agroconnect.ecrop.plot
 footprintdeclarations_200	nl.agroconnect.ecrop.footprintDeclaration
+taskRequestMultiplePlots	nl.agroconnect.ecrop.task
+taskMultiplePlots_202	nl.agroconnect.ecrop.task

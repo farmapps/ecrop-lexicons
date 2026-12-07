@@ -84,11 +84,24 @@
             "ref": "nl.agroconnect.ecrop.defs#codeType",
             "description": "The land use category of this plot.\nCode list: nl.agroconnect.codelist.cl961. Possible values: ARL (Arable Land), GRL (Grassland), FLL (Fallow Land) and NTA (Natural Area)."
           },
+          "cropCode": {
+            "type": "ref",
+            "ref": "nl.agroconnect.ecrop.defs#codeType",
+            "description": "Code of the crop which is (planned to be) grown on the plot."
+          },
           "greenhouseLocation": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#greenhouseLocationDetails"
           },
-          "source": { "type": "blob", "accept": ["application/json","application/xml"], "maxSize": 10000000, "description": "Raw remote party response this record was extracted from." }
+          "source": {
+            "type": "blob",
+            "accept": [
+              "application/json",
+              "application/xml"
+            ],
+            "maxSize": 10000000,
+            "description": "Raw remote party response this record was extracted from."
+          }
         }
       }
     }

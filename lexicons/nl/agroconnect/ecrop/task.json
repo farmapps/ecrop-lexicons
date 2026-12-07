@@ -49,6 +49,14 @@
           "note": {
             "type": "string",
             "description": "Optional free-text note about the task."
+          },
+          "plots": {
+            "type": "array",
+            "description": "The plots the task concerns. To be used when a task is registered on farm (grower) level and concerns multiple plots, for instance by a contractor (POST/PUT /contractors/.../growers/.../tasks). The plots are identified by their thirdPartyIds. Not used when the task is registered on a plot: the plot is then part of the URI.",
+            "items": {
+              "type": "ref",
+              "ref": "nl.agroconnect.ecrop.defs#plotDetails"
+            }
           }
         }
       }
