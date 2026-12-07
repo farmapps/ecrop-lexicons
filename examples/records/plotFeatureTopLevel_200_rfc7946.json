@@ -34,10 +34,6 @@
     ]
   },
   "properties": {
-    "plotId": {
-      "content": "e7f8a9b0-1c2d-3e4f-5a6b-7c8d9e0f1a2b",
-      "schemeId": "com.my-mps.codelist.guid"
-    },
     "name": "Tuin1, perceel6",
     "area": {
       "scaleFactor": 0,
@@ -81,5 +77,6 @@
       "rel": "https://ecrop.agroconnect.nl/rel/plot",
       "mediaType": "application/json"
     }
-  ]
+  ],
+  "plot": "at://did:example:farm/nl.agroconnect.ecrop.plot/3lplot0000001"
 }

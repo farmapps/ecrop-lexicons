@@ -298,13 +298,7 @@
     },
     "plotFeatureProperties": {
       "type": "object",
-      "description": "The \"properties\" member shared by PlotFeatureTopLevel and PlotFeature: essential plot business attributes (plotId, name, area) plus the flat entryPoint and abLine geometries (no place/geometry wrapper, since properties is opaque to JSON-FG-only readers).",
       "properties": {
-        "plotId": {
-          "type": "ref",
-          "ref": "nl.agroconnect.ecrop.defs#primaryIdType",
-          "description": "The id of the plot this feature belongs to. This is the only reference between plot and feature that is stored: the plot finds its feature(s) through a query on this property (see the plotSchemeId and plotId query parameters of GET /collections/plots/items)."
-        },
         "name": {
           "type": "string",
           "description": "The name of the plot."
@@ -324,7 +318,8 @@
           "ref": "#lineStringType",
           "description": "Flat GeoJSON geometry (no place/geometry wrapper) describing the AB reference line of the plot. Coordinates follow the coordRefSys of this feature under profile=jsonfg, or WGS84 under profile=rfc7946."
         }
-      }
+      },
+      "description": "The \"properties\" member of a plot feature: essential plot business attributes (name, area) plus the flat entryPoint and abLine geometries. The OpenAPI plotId is not included: the plot is referenced by the AT-URI in the plot property of the plotFeature record."
     },
     "plotFeatureTopLevel": {
       "type": "object",

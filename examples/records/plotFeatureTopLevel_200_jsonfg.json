@@ -49,10 +49,6 @@
     "agroconnect:ecrop:plot"
   ],
   "properties": {
-    "plotId": {
-      "content": "e7f8a9b0-1c2d-3e4f-5a6b-7c8d9e0f1a2b",
-      "schemeId": "com.my-mps.codelist.guid"
-    },
     "name": "Tuin1, perceel6",
     "area": {
       "scaleFactor": 0,
@@ -102,5 +98,6 @@
       "mediaType": "application/json",
       "title": "Bijbehorend Plot business-object"
     }
-  ]
+  ],
+  "plot": "at://did:example:farm/nl.agroconnect.ecrop.plot/3lplot0000001"
 }

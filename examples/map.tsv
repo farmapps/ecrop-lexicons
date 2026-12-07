@@ -16,8 +16,8 @@ cropRequest	nl.agroconnect.ecrop.crop	grower=at://did:example:farm/nl.agroconnec
 grower_200	nl.agroconnect.ecrop.grower
 supplier_200	nl.agroconnect.ecrop.supplier
 contractor_200	nl.agroconnect.ecrop.contractor
-plotFeatureTopLevel_200_jsonfg	nl.agroconnect.ecrop.plotFeature
-plotFeatureTopLevel_200_rfc7946	nl.agroconnect.ecrop.plotFeature
+plotFeatureTopLevel_200_jsonfg	nl.agroconnect.ecrop.plotFeature	plot=at://did:example:farm/nl.agroconnect.ecrop.plot/3lplot0000001
+plotFeatureTopLevel_200_rfc7946	nl.agroconnect.ecrop.plotFeature	plot=at://did:example:farm/nl.agroconnect.ecrop.plot/3lplot0000001
 growers_200	nl.agroconnect.ecrop.grower	suppliers=at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001 contractors=at://did:example:farm/nl.agroconnect.ecrop.contractor/3lcontractor1
 suppliers_200	nl.agroconnect.ecrop.supplier
 contractors_200	nl.agroconnect.ecrop.contractor

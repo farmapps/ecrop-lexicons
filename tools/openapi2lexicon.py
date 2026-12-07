@@ -321,6 +321,16 @@ def _collection_extent(conv, s, f):
     }
 
 
+def _plot_feature_properties(conv, s, f):
+    """Without plotId: the server assigned PrimaryId of the plot is replaced by the plotFeature.plot relation."""
+    obj = conv.object({"properties": {k: v for k, v in s["properties"].items() if k != "plotId"},
+                       "required": [r for r in s.get("required", []) if r != "plotId"]}, f)
+    obj["description"] = ("The \"properties\" member of a plot feature: essential plot business attributes (name, area) "
+                          "plus the flat entryPoint and abLine geometries. The OpenAPI plotId is not included: the plot is "
+                          "referenced by the AT-URI in the plot property of the plotFeature record.")
+    return obj
+
+
 def _feature(conv, s, f):
     """id: string|number -> string; featureType: string|string[] -> string[]; place/geometry -> union."""
     obj = conv.object({"allOf": [{"properties": {k: v for k, v in s["allOf"][0]["properties"].items()
@@ -384,6 +394,7 @@ OVERRIDES = {
                                   "GeoJSON MultiPolygon."),
     "JsonFgTimeType": _json_fg_time,
     "CollectionExtentType": _collection_extent,
+    "PlotFeatureProperties": _plot_feature_properties,
     "PlotFeatureTopLevel": _feature,
     "PlotFeature": _feature,
     "PlotFeatureCollection": _feature_collection,
@@ -582,13 +593,26 @@ def derive_relations(spec):
     return relations
 
 
-def relation_field(parent, is_array, paths):
+# Relations that are not expressed by nested API paths: record -> {property: (parent, is_array, required, description)}.
+EXTRA_RELATIONS = {
+    "plotFeature": {
+        "plot": ("plot", False, False,
+                 f"AT-URI of the {PREFIX}.plot record this feature belongs to. Replaces the OpenAPI properties.plotId "
+                 "(the plot's server assigned id). The reference runs from feature to plot only: the features of a "
+                 "plot are found by a backlink query on this property (OpenAPI: GET /collections/plots/items with the "
+                 "plotSchemeId and plotId query parameters)."),
+    },
+}
+
+
+def relation_field(parent, is_array, paths, description=None):
     uri = {"type": "string", "format": "at-uri"}
     what = f"{PREFIX}.{parent} record"
-    desc = (f"AT-URI{'s' if is_array else ''} of the {what}{'s' if is_array else ''} "
-            f"{'this record is associated with' if is_array else 'that is the parent of this record'} "
-            f"in the API path hierarchy. "
-            f"Derived from the API paths: {'; '.join(dict.fromkeys(paths))}.")
+    desc = description or (
+        f"AT-URI{'s' if is_array else ''} of the {what}{'s' if is_array else ''} "
+        f"{'this record is associated with' if is_array else 'that is the parent of this record'} "
+        f"in the API path hierarchy. "
+        f"Derived from the API paths: {'; '.join(dict.fromkeys(paths))}.")
     if is_array:
         return {"type": "array", "description": desc, "items": uri}
     return {**uri, "description": desc}
@@ -620,10 +644,14 @@ def main(spec_path, out_dir):
         desc = body.pop("description", None) or conv.describe(conv.schemas[schema_name]) or \
             f"A {rec} record (OpenAPI schema {schema_name})."
         body["properties"].update(RECORD_EXTRA_PROPERTIES.get(rec, {}))
-        for prop, (parent, is_array, required, paths) in relations.get(rec, {}).items():
+        rec_relations = {prop: (parent, is_array, required, paths, None)
+                         for prop, (parent, is_array, required, paths) in relations.get(rec, {}).items()}
+        rec_relations.update({prop: (parent, is_array, required, [], desc)
+                              for prop, (parent, is_array, required, desc) in EXTRA_RELATIONS.get(rec, {}).items()})
+        for prop, (parent, is_array, required, paths, rel_desc) in rec_relations.items():
             if prop in body["properties"]:
                 raise ValueError(f"relation property {rec}.{prop} clashes with an existing property")
-            body["properties"][prop] = relation_field(parent, is_array, paths)
+            body["properties"][prop] = relation_field(parent, is_array, paths, rel_desc)
             if required:
                 body["required"] = body.get("required", []) + [prop]
         main_def = {"type": "record", "description": desc, "key": "tid", "record": body}

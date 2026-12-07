@@ -75,6 +75,7 @@ explicit relation properties on the records. Each one holds the AT-URI (`format:
 | `task` | `grower` | required |
 | `task` | `plot`, `crop`, `productionLocation`, `contractor` | optional, depending on the path the task was registered through |
 | `grower` | `suppliers`, `contractors` | optional arrays (associations) |
+| `plotFeature` | `plot` | optional, declared by hand (see below) |
 
 Derivation rules (`derive_relations` in the generator):
 - **Which parents count.** Write operations (POST/PUT/PATCH) relate the resource to every ancestor in the path. A GET
@@ -86,8 +87,13 @@ Derivation rules (`derive_relations` in the generator):
 - **Required or optional.** A single relation is required when the parent appears in every path of the resource.
 - Each relation's description lists the paths it was derived from. New upstream paths are picked up on regeneration.
 
-Not covered, because no path nests them: `plotFeature` (it refers to its plot through `properties.plotId`),
-`footprintDeclaration`, `supplier` and `contractor`.
+`plotFeature.plot` is not derived from a nested path. It replaces the OpenAPI `properties.plotId`, the plot's
+server-assigned id, which does not exist in the records (a plot is identified by its AT-URI). As upstream, the
+reference runs one way only: the features of a plot are found by a backlink query on `plotFeature.plot` (OpenAPI:
+`GET /collections/plots/items?plotSchemeId=…&plotId=…`). Hand-declared relations live in `EXTRA_RELATIONS` in the
+generator. `plotId` is therefore removed from `geo.defs#plotFeatureProperties`.
+
+Not covered, because no path nests them: `footprintDeclaration`, `supplier` and `contractor`.
 
 ## Tools
 
