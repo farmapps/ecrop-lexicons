@@ -60,5 +60,18 @@ negative "relation not an AT-URI"     taskRequest '.plot = "https://example.com/
 negative "association not an array"   growers_200_0 '.suppliers = .suppliers[0]'
 negative "feature plot not an AT-URI" plotFeatureTopLevel_200_rfc7946 '.plot = "e7f8a9b0-1c2d-3e4f-5a6b-7c8d9e0f1a2b"'
 
+# Negative: invalid space / permission set lexicons must be rejected by goat lex lint.
+negative_lexicon() {  # name, lexicon file, jq filter
+  mkdir -p "$TMP/neglex" && jq "$3" "$LEX/nl/agroconnect/ecrop/$2.json" >"$TMP/neglex/$2.json"
+  if "$GOAT" lex lint "$TMP/neglex/$2.json" >"$TMP/neglex.out" 2>&1; then
+    bad "accepted lexicon $1"
+  else
+    ok "rejects lexicon $1: $(grep -o '\[lexicon-schema\].*' "$TMP/neglex.out")"
+  fi
+}
+negative_lexicon "wildcard spaceType in permission set" authGrower '.defs.main.permissions[0].spaceType = "*"'
+negative_lexicon "unknown space action"                 authFootprintReader '.defs.main.permissions[0].action = ["read", "write"]'
+negative_lexicon "space without collections"            farm 'del(.defs.main.collections)'
+
 [ $fail = 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED"
 exit $fail

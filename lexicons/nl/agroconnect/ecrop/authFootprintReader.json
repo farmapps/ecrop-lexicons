@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "nl.agroconnect.ecrop.authFootprintReader",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "eCrop footprint declarations (read only)",
+      "title:lang": {
+        "nl": "eCrop footprintverklaringen (alleen lezen)"
+      },
+      "detail": "Read the footprint declarations growers have shared with you.",
+      "detail:lang": {
+        "nl": "Lees de footprintverklaringen die telers met je hebben gedeeld."
+      },
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "space",
+          "spaceType": "nl.agroconnect.ecrop.footprint",
+          "authority": "*",
+          "action": [
+            "read"
+          ]
+        }
+      ]
+    }
+  }
+}

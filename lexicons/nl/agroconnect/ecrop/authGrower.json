@@ -1,0 +1,39 @@
+{
+  "lexicon": 1,
+  "id": "nl.agroconnect.ecrop.authGrower",
+  "defs": {
+    "main": {
+      "type": "permission-set",
+      "title": "eCrop grower",
+      "title:lang": {
+        "nl": "eCrop teler"
+      },
+      "detail": "Manage your farm data, your suppliers and contractors and your footprint declarations, and decide which contractors, suppliers and chain partners can access them.",
+      "detail:lang": {
+        "nl": "Beheer je bedrijfsgegevens, je leveranciers en loonwerkers en je footprintverklaringen, en bepaal welke loonwerkers, leveranciers en ketenpartners er toegang toe hebben."
+      },
+      "permissions": [
+        {
+          "type": "permission",
+          "resource": "space",
+          "spaceType": "nl.agroconnect.ecrop.farm",
+          "authority": "self",
+          "manage": [
+            "create",
+            "update"
+          ]
+        },
+        {
+          "type": "permission",
+          "resource": "space",
+          "spaceType": "nl.agroconnect.ecrop.footprint",
+          "authority": "self",
+          "manage": [
+            "create",
+            "update"
+          ]
+        }
+      ]
+    }
+  }
+}

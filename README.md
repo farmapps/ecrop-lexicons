@@ -8,6 +8,10 @@ atproto Lexicons for the [AgroConnect eCrop API](https://github.com/AgroConnectN
 | `nl.agroconnect.ecrop.defs` | All business / shared schemas as named defs (ids, code, measure, characteristic, address, party, crop, plot, task, operation, allocation, product, substance, nutrient, equipment, worker, footprint declaration sections, problem details, link, JSON Patch, …) |
 | `nl.agroconnect.ecrop.geo.defs` | GeoJSON / JSON-FG / OGC API Features schemas (position, point, lineString, polygon, multiPolygon, plot feature (collection), collection, extent, …) |
 | `nl.agroconnect.ecrop.grower` `.supplier` `.contractor` `.productionLocation` `.crop` `.plot` `.task` `.inboundDeliveryByGrower` `.inboundDeliveryBySupplier` `.plotFeature` `.footprintDeclaration` | Record types (`key: tid`) for the API resources. The record body is the `*Details` schema (`FootprintDeclaration` as is); the server-assigned `PrimaryId` is replaced by the record's AT-URI. |
+| `nl.agroconnect.ecrop.farm` `.footprint` | Space type declarations (proposal). |
+| `nl.agroconnect.ecrop.authGrower` `.authFootprintReader` | Permission sets (proposal). |
+
+The space types and permission sets are a proposal, see [docs/spaces-proposal.md](docs/spaces-proposal.md).
 
 Def names are the OpenAPI schema names in lowerCamelCase (`MeasureType` → `#measureType`).
 

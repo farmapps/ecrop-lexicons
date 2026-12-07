@@ -1,0 +1,27 @@
+{
+  "lexicon": 1,
+  "id": "nl.agroconnect.ecrop.farm",
+  "defs": {
+    "main": {
+      "type": "space",
+      "description": "The operational eCrop data of one grower (farm): the grower and the suppliers and contractors the grower works with, production locations, plots and their geometry, crops, tasks and inbound deliveries. The space authority is the grower's DID (skey 'self'), or a dedicated DID per farm. Contractors and suppliers are members that write tasks and inbound deliveries into their own repo in the grower's space.",
+      "key": "any",
+      "title": "eCrop farm data",
+      "title:lang": {
+        "nl": "eCrop bedrijfsgegevens"
+      },
+      "collections": [
+        "nl.agroconnect.ecrop.grower",
+        "nl.agroconnect.ecrop.supplier",
+        "nl.agroconnect.ecrop.contractor",
+        "nl.agroconnect.ecrop.productionLocation",
+        "nl.agroconnect.ecrop.plot",
+        "nl.agroconnect.ecrop.plotFeature",
+        "nl.agroconnect.ecrop.crop",
+        "nl.agroconnect.ecrop.task",
+        "nl.agroconnect.ecrop.inboundDeliveryByGrower",
+        "nl.agroconnect.ecrop.inboundDeliveryBySupplier"
+      ]
+    }
+  }
+}

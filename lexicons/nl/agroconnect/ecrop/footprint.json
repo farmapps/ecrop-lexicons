@@ -1,0 +1,18 @@
+{
+  "lexicon": 1,
+  "id": "nl.agroconnect.ecrop.footprint",
+  "defs": {
+    "main": {
+      "type": "space",
+      "description": "Footprint declarations of one grower, shared with chain partners such as buyers and certifiers. Separate from the farm space because reading a space is all-or-nothing: readers of declarations do not get access to the operational farm data. The space authority is the grower's DID; use skey 'self' for one space shared with all chain partners, or the DID of a recipient for a space per recipient.",
+      "key": "any",
+      "title": "eCrop footprint declarations",
+      "title:lang": {
+        "nl": "eCrop footprintverklaringen"
+      },
+      "collections": [
+        "nl.agroconnect.ecrop.footprintDeclaration"
+      ]
+    }
+  }
+}

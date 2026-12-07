@@ -57,6 +57,91 @@ RECORD_EXTRA_PROPERTIES = {
     },
 }
 
+# ---------------------------------------------------------------- spaces and permission sets
+# Proposal, see docs/spaces-proposal.md. Every record type is placed either in a space type or in the
+# public repo; generation fails when a (new) record type is not placed, so the choice is always explicit.
+
+PUBLIC_RECORDS = []  # record types for the public repo; for now none, everything is kept in the grower's space
+
+SPACES = {  # space type name -> declaration (collections are record names)
+    "farm": {
+        "description": "The operational eCrop data of one grower (farm): the grower and the suppliers and contractors "
+                       "the grower works with, production locations, plots and their geometry, crops, tasks and "
+                       "inbound deliveries. The space authority is the grower's DID "
+                       "(skey 'self'), or a dedicated DID per farm. Contractors and suppliers are members that write "
+                       "tasks and inbound deliveries into their own repo in the grower's space.",
+        "key": "any",
+        "title": "eCrop farm data",
+        "title:lang": {"nl": "eCrop bedrijfsgegevens"},
+        "collections": ["grower", "supplier", "contractor", "productionLocation", "plot", "plotFeature", "crop", "task",
+                        "inboundDeliveryByGrower", "inboundDeliveryBySupplier"],
+    },
+    "footprint": {
+        "description": "Footprint declarations of one grower, shared with chain partners such as buyers and "
+                       "certifiers. Separate from the farm space because reading a space is all-or-nothing: readers "
+                       "of declarations do not get access to the operational farm data. The space authority is the "
+                       "grower's DID; use skey 'self' for one space shared with all chain partners, or the DID of a "
+                       "recipient for a space per recipient.",
+        "key": "any",
+        "title": "eCrop footprint declarations",
+        "title:lang": {"nl": "eCrop footprintverklaringen"},
+        "collections": ["footprintDeclaration"],
+    },
+}
+
+# Permission sets per actor role of the eCrop API. Collections are record names, spaceType a SPACES name.
+PERMISSION_SETS = {
+    "authGrower": {
+        "title": "eCrop grower",
+        "title:lang": {"nl": "eCrop teler"},
+        "detail": "Manage your farm data, your suppliers and contractors and your footprint declarations, and decide "
+                  "which contractors, suppliers and chain partners can access them.",
+        "detail:lang": {"nl": "Beheer je bedrijfsgegevens, je leveranciers en loonwerkers en je footprintverklaringen, "
+                               "en bepaal welke loonwerkers, leveranciers en ketenpartners er toegang toe hebben."},
+        "permissions": [
+            {"resource": "space", "spaceType": "farm", "authority": "self", "manage": ["create", "update"]},
+            {"resource": "space", "spaceType": "footprint", "authority": "self", "manage": ["create", "update"]},
+        ],
+    },
+    "authFootprintReader": {
+        "title": "eCrop footprint declarations (read only)",
+        "title:lang": {"nl": "eCrop footprintverklaringen (alleen lezen)"},
+        "detail": "Read the footprint declarations growers have shared with you.",
+        "detail:lang": {"nl": "Lees de footprintverklaringen die telers met je hebben gedeeld."},
+        "permissions": [
+            {"resource": "space", "spaceType": "footprint", "authority": "*", "action": ["read"]},
+        ],
+    },
+}
+
+
+def space_lexicons():
+    """Space type declarations and permission sets as Lexicon documents."""
+    placed = PUBLIC_RECORDS + [c for s in SPACES.values() for c in s["collections"]]
+    missing = [r for r in RECORDS if r not in placed]
+    double = {r for r in placed if placed.count(r) > 1}
+    unknown = [r for r in placed if r not in RECORDS]
+    if missing or double or unknown:
+        raise ValueError(f"place every record type exactly once in PUBLIC_RECORDS or SPACES: missing={missing} "
+                         f"double={sorted(double)} unknown={unknown}")
+    docs = []
+    for name, space in SPACES.items():
+        main_def = {"type": "space", **space, "collections": [f"{PREFIX}.{c}" for c in space["collections"]]}
+        docs.append(lexicon(f"{PREFIX}.{name}", {"main": main_def}))
+    for name, pset in PERMISSION_SETS.items():
+        permissions = []
+        for p in pset["permissions"]:
+            p = {"type": "permission", **p}
+            if "spaceType" in p:
+                p["spaceType"] = f"{PREFIX}.{p['spaceType']}"
+            if "collection" in p:
+                p["collection"] = [f"{PREFIX}.{c}" for c in p["collection"]]
+            permissions.append(p)
+        docs.append(lexicon(f"{PREFIX}.{name}", {"main": {"type": "permission-set", **pset,
+                                                           "permissions": permissions}}))
+    return docs
+
+
 SCALE_FACTOR = {
     "type": "integer",
     "description": "Power of 10 exponent to apply to the integer value(s) of this object: "
@@ -656,6 +741,8 @@ def main(spec_path, out_dir):
                 body["required"] = body.get("required", []) + [prop]
         main_def = {"type": "record", "description": desc, "key": "tid", "record": body}
         written.append(write(out_dir, lexicon(nsid, {"main": main_def})))
+    for doc in space_lexicons():
+        written.append(write(out_dir, doc))
     for p in written:
         print(p)
 
