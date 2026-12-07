@@ -49,5 +49,6 @@
       }
     ],
     "name": "Van Iperen"
-  }
+  },
+  "grower": "at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001"
 }

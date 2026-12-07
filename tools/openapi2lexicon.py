@@ -506,6 +506,94 @@ def write(out_dir, doc):
     return path
 
 
+PATH_OPERATIONS = ("get", "post", "put", "patch")  # DELETE has no body schema to identify the resource
+
+
+def operation_records(spec, op, schema_records):
+    """The record types an operation reads or writes, found through its request / 2xx response schemas."""
+    comps = spec["components"]
+    found, todo = set(), [op.get("requestBody", {}),
+                          {k: v for k, v in op.get("responses", {}).items() if str(k).startswith("2")}]
+    while todo:
+        o = todo.pop()
+        if isinstance(o, list):
+            todo += o
+        elif isinstance(o, dict):
+            ref = o.get("$ref", "")
+            if "/schemas/" in ref:
+                name = ref.split("/")[-1]
+                if name in schema_records:
+                    found.add(schema_records[name])
+            elif ref:
+                _, _, kind, name = ref.split("/")
+                todo.append(comps[kind][name])
+            else:
+                todo += o.values()
+    return found
+
+
+def derive_relations(spec):
+    """Derive the relations between the record types from the hierarchy in the API paths.
+
+    A path /growers/{growerSchemeId}/{growerId}/plots/... makes `grower` a parent of `plot`:
+    - write operations (POST/PUT/PATCH) relate the resource to every ancestor in the path;
+      GET operations only to the immediate parent (a GET through a longer path is a filtered view);
+    - when the child also has a root collection (e.g. /growers) the relation is an association:
+      an optional array of AT-URIs (`suppliers`); otherwise a single AT-URI (`grower`);
+    - a single relation is required when the parent is in every path of the resource.
+    Returns {record: {property: (parent record, is_array, required, [path patterns])}}.
+    """
+    schemas = spec["components"]["schemas"]
+    schema_records = {details: rec for rec, details in RECORDS.items()}
+    for name, s in schemas.items():  # wrappers: allOf [PrimaryId, <Details>]
+        refs = [p.get("$ref", "").split("/")[-1] for p in s.get("allOf", [])]
+        if "PrimaryId" in refs:
+            for r in refs:
+                if r in schema_records:
+                    schema_records[name] = schema_records[r]
+
+    paths_of = {}    # record -> [(parents, path)]
+    has_root = set()
+    for path, ops in spec["paths"].items():
+        segments = path.strip("/").split("/")
+        last_collection = max(i for i, s in enumerate(segments) if not s.startswith("{"))
+        ancestors = [s[1:-3] for s in segments[:last_collection] if s.startswith("{") and s.endswith("Id}")
+                     and not s.endswith("SchemeId}")]
+        ancestors = [a for a in ancestors if a in RECORDS]
+        for method, op in ops.items():
+            if method not in PATH_OPERATIONS:
+                continue
+            for rec in operation_records(spec, op, schema_records):
+                parents = ancestors if method != "get" else ancestors[-1:]
+                if not ancestors:
+                    has_root.add(rec)
+                collection = "/".join(segments[:last_collection + 1])
+                pattern = "/" + re.sub(r"\{(\w+)SchemeId\}/\{\1Id\}", r"{\1}", collection)
+                paths_of.setdefault(rec, []).append((parents, pattern))
+
+    relations = {}
+    for rec, entries in paths_of.items():
+        for parent in dict.fromkeys(p for parents, _ in entries for p in parents):
+            used = [path for parents, path in entries if parent in parents]
+            is_array = rec in has_root
+            required = not is_array and len(used) == len(entries)
+            prop = parent + "s" if is_array else parent
+            relations.setdefault(rec, {})[prop] = (parent, is_array, required, used)
+    return relations
+
+
+def relation_field(parent, is_array, paths):
+    uri = {"type": "string", "format": "at-uri"}
+    what = f"{PREFIX}.{parent} record"
+    desc = (f"AT-URI{'s' if is_array else ''} of the {what}{'s' if is_array else ''} "
+            f"{'this record is associated with' if is_array else 'that is the parent of this record'} "
+            f"in the API path hierarchy. "
+            f"Derived from the API paths: {'; '.join(dict.fromkeys(paths))}.")
+    if is_array:
+        return {"type": "array", "description": desc, "items": uri}
+    return {**uri, "description": desc}
+
+
 def main(spec_path, out_dir):
     with open(spec_path) as fh:
         spec = yaml.safe_load(fh)
@@ -525,12 +613,19 @@ def main(spec_path, out_dir):
         write(out_dir, lexicon(CORE, core, f"Shared types of the AgroConnect eCrop API {version} (converted from OpenAPI).")),
         write(out_dir, lexicon(GEO, geo, f"Geo (GeoJSON / JSON-FG / OGC API Features) types of the AgroConnect eCrop API {version}.")),
     ]
+    relations = derive_relations(spec)
     for rec, schema_name in RECORDS.items():
         nsid = f"{PREFIX}.{rec}"
         body = conv.named(schema_name, nsid)
         desc = body.pop("description", None) or conv.describe(conv.schemas[schema_name]) or \
             f"A {rec} record (OpenAPI schema {schema_name})."
         body["properties"].update(RECORD_EXTRA_PROPERTIES.get(rec, {}))
+        for prop, (parent, is_array, required, paths) in relations.get(rec, {}).items():
+            if prop in body["properties"]:
+                raise ValueError(f"relation property {rec}.{prop} clashes with an existing property")
+            body["properties"][prop] = relation_field(parent, is_array, paths)
+            if required:
+                body["required"] = body.get("required", []) + [prop]
         main_def = {"type": "record", "description": desc, "key": "tid", "record": body}
         written.append(write(out_dir, lexicon(nsid, {"main": main_def})))
     for p in written:

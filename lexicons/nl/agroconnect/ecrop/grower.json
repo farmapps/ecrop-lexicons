@@ -53,6 +53,22 @@
           "visitorsAddress": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#visitorsAddressType"
+          },
+          "contractors": {
+            "type": "array",
+            "description": "AT-URIs of the nl.agroconnect.ecrop.contractor records this record is associated with in the API path hierarchy. Derived from the API paths: /contractors/{contractor}/growers.",
+            "items": {
+              "type": "string",
+              "format": "at-uri"
+            }
+          },
+          "suppliers": {
+            "type": "array",
+            "description": "AT-URIs of the nl.agroconnect.ecrop.supplier records this record is associated with in the API path hierarchy. Derived from the API paths: /suppliers/{supplier}/growers.",
+            "items": {
+              "type": "string",
+              "format": "at-uri"
+            }
           }
         }
       }

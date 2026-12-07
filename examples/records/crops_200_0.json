@@ -135,5 +135,6 @@
         "listId": "nl.agroconnect.codelist.cl405"
       }
     }
-  ]
+  ],
+  "grower": "at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001"
 }

@@ -10,7 +10,8 @@
         "type": "object",
         "required": [
           "thirdPartyIds",
-          "name"
+          "name",
+          "grower"
         ],
         "properties": {
           "thirdPartyIds": {
@@ -53,6 +54,11 @@
           "visitorsAddress": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#visitorsAddressType"
+          },
+          "grower": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the nl.agroconnect.ecrop.grower record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/production-locations."
           }
         }
       }

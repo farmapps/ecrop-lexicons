@@ -90,5 +90,7 @@
       "note": "Boom sprayer with low-drift nozzles."
     }
   ],
-  "note": "Sprayed in calm weather (wind force 2)."
+  "note": "Sprayed in calm weather (wind force 2).",
+  "grower": "at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001",
+  "plot": "at://did:example:farm/nl.agroconnect.ecrop.plot/3lplot0000001"
 }

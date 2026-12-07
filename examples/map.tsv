@@ -1,29 +1,29 @@
-inboundDeliveryDetailsFertilizerByGrower	nl.agroconnect.ecrop.inboundDeliveryByGrower
-inboundDeliveryDetailsCropProtectionByGrower	nl.agroconnect.ecrop.inboundDeliveryByGrower
-inboundDeliveryFertilizerByGrower_202	nl.agroconnect.ecrop.inboundDeliveryByGrower
-inboundDeliveryCropProtectionByGrower_202	nl.agroconnect.ecrop.inboundDeliveryByGrower
-inboundDeliveryDetailsFertilizerBySupplier	nl.agroconnect.ecrop.inboundDeliveryBySupplier
-inboundDeliveryDetailsCropProtectionBySupplier	nl.agroconnect.ecrop.inboundDeliveryBySupplier
-inboundDeliveryFertilizerBySupplier_202	nl.agroconnect.ecrop.inboundDeliveryBySupplier
-inboundDeliveryCropProtectionBySupplier_202	nl.agroconnect.ecrop.inboundDeliveryBySupplier
-taskRequest	nl.agroconnect.ecrop.task
-task_202	nl.agroconnect.ecrop.task
-plot_200	nl.agroconnect.ecrop.plot
-plot_202	nl.agroconnect.ecrop.plot
-plotRequest	nl.agroconnect.ecrop.plot
-crop_202	nl.agroconnect.ecrop.crop
-cropRequest	nl.agroconnect.ecrop.crop
+inboundDeliveryDetailsFertilizerByGrower	nl.agroconnect.ecrop.inboundDeliveryByGrower	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+inboundDeliveryDetailsCropProtectionByGrower	nl.agroconnect.ecrop.inboundDeliveryByGrower	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+inboundDeliveryFertilizerByGrower_202	nl.agroconnect.ecrop.inboundDeliveryByGrower	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+inboundDeliveryCropProtectionByGrower_202	nl.agroconnect.ecrop.inboundDeliveryByGrower	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+inboundDeliveryDetailsFertilizerBySupplier	nl.agroconnect.ecrop.inboundDeliveryBySupplier	supplier=at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001 grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+inboundDeliveryDetailsCropProtectionBySupplier	nl.agroconnect.ecrop.inboundDeliveryBySupplier	supplier=at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001 grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+inboundDeliveryFertilizerBySupplier_202	nl.agroconnect.ecrop.inboundDeliveryBySupplier	supplier=at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001 grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+inboundDeliveryCropProtectionBySupplier_202	nl.agroconnect.ecrop.inboundDeliveryBySupplier	supplier=at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001 grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+taskRequest	nl.agroconnect.ecrop.task	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001 plot=at://did:example:farm/nl.agroconnect.ecrop.plot/3lplot0000001
+task_202	nl.agroconnect.ecrop.task	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001 plot=at://did:example:farm/nl.agroconnect.ecrop.plot/3lplot0000001
+plot_200	nl.agroconnect.ecrop.plot	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+plot_202	nl.agroconnect.ecrop.plot	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+plotRequest	nl.agroconnect.ecrop.plot	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+crop_202	nl.agroconnect.ecrop.crop	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+cropRequest	nl.agroconnect.ecrop.crop	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
 grower_200	nl.agroconnect.ecrop.grower
 supplier_200	nl.agroconnect.ecrop.supplier
 contractor_200	nl.agroconnect.ecrop.contractor
 plotFeatureTopLevel_200_jsonfg	nl.agroconnect.ecrop.plotFeature
 plotFeatureTopLevel_200_rfc7946	nl.agroconnect.ecrop.plotFeature
-growers_200	nl.agroconnect.ecrop.grower
+growers_200	nl.agroconnect.ecrop.grower	suppliers=at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001 contractors=at://did:example:farm/nl.agroconnect.ecrop.contractor/3lcontractor1
 suppliers_200	nl.agroconnect.ecrop.supplier
 contractors_200	nl.agroconnect.ecrop.contractor
-productionLocations_200	nl.agroconnect.ecrop.productionLocation
-crops_200	nl.agroconnect.ecrop.crop
-plots_200	nl.agroconnect.ecrop.plot
+productionLocations_200	nl.agroconnect.ecrop.productionLocation	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+crops_200	nl.agroconnect.ecrop.crop	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
+plots_200	nl.agroconnect.ecrop.plot	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001
 footprintdeclarations_200	nl.agroconnect.ecrop.footprintDeclaration
-taskRequestMultiplePlots	nl.agroconnect.ecrop.task
-taskMultiplePlots_202	nl.agroconnect.ecrop.task
+taskRequestMultiplePlots	nl.agroconnect.ecrop.task	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001 contractor=at://did:example:farm/nl.agroconnect.ecrop.contractor/3lcontractor1
+taskMultiplePlots_202	nl.agroconnect.ecrop.task	grower=at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001 contractor=at://did:example:farm/nl.agroconnect.ecrop.contractor/3lcontractor1

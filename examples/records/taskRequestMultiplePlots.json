@@ -122,5 +122,7 @@
         "listId": "nl.agroconnect.codelist.cl961"
       }
     }
-  ]
+  ],
+  "grower": "at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001",
+  "contractor": "at://did:example:farm/nl.agroconnect.ecrop.contractor/3lcontractor1"
 }

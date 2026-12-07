@@ -17,5 +17,6 @@
       "listId": "com.iso.3166-1.alpha2"
     },
     "countryName": "Netherlands"
-  }
+  },
+  "grower": "at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001"
 }

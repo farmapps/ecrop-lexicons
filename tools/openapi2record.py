@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Convert an eCrop OpenAPI JSON instance into an atproto record of the generated Lexicons.
 
-Usage: openapi2record.py <lexicons dir> <record nsid> <instance.json|->
+Usage: openapi2record.py <lexicons dir> <record nsid> <instance.json|-> [relation=at-uri ...]
+
+Relations (e.g. grower=at://did:plc:.../nl.agroconnect.ecrop.grower/3k...) are not part of the
+eCrop payload, they come from the API path; pass them as extra arguments. A relation that is an
+array (e.g. suppliers) can be given more than once.
 
 The conversion is driven by the Lexicon schema:
 - floats in integer fields are scaled; the containing object gets the smallest
@@ -123,7 +127,7 @@ class Converter:
         return out
 
 
-def main(lex_dir, record_nsid, path):
+def main(lex_dir, record_nsid, path, *relations):
     catalog = Catalog(lex_dir)
     data = json.load(sys.stdin if path == "-" else open(path))
     record_schema = catalog.docs[record_nsid]["defs"]["main"]["record"]
@@ -133,11 +137,20 @@ def main(lex_dir, record_nsid, path):
     if isinstance(data.get("id"), dict) and not keeps_id:  # server assigned PrimaryId
         data.pop("id")
     record = {"$type": record_nsid, **Converter(catalog).convert(data, record_schema, record_nsid)}
+    for rel in relations:
+        prop, _, uri = rel.partition("=")
+        field = record_schema["properties"].get(prop)
+        if not field or "at-uri" not in (field.get("format"), field.get("items", {}).get("format")):
+            sys.exit(f"{prop} is not a relation of {record_nsid}")
+        if field["type"] == "array":
+            record.setdefault(prop, []).append(uri)
+        else:
+            record[prop] = uri
     json.dump(record, sys.stdout, indent=2, ensure_ascii=False)
     print()
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) < 4:
         sys.exit(__doc__)
     main(*sys.argv[1:])

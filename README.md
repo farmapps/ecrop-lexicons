@@ -63,6 +63,32 @@ each field's description ("OpenAPI property name: …"):
 - Record properties that are not in the OpenAPI document are added through `RECORD_EXTRA_PROPERTIES` in the
   generator: `plot.source`, an optional blob with the raw remote party response the record was extracted from.
 
+## Relations
+
+The API paths nest resources (`/growers/{grower}/plots/{plot}/tasks`). The generator turns that hierarchy into
+explicit relation properties on the records. Each one holds the AT-URI (`format: at-uri`) of the related record:
+
+| Record | Relation | Kind |
+|---|---|---|
+| `plot`, `crop`, `productionLocation`, `inboundDeliveryByGrower` | `grower` | required |
+| `inboundDeliveryBySupplier` | `supplier`, `grower` | required |
+| `task` | `grower` | required |
+| `task` | `plot`, `crop`, `productionLocation`, `contractor` | optional, depending on the path the task was registered through |
+| `grower` | `suppliers`, `contractors` | optional arrays (associations) |
+
+Derivation rules (`derive_relations` in the generator):
+- **Which parents count.** Write operations (POST/PUT/PATCH) relate the resource to every ancestor in the path. A GET
+  only relates it to the immediate parent, because a GET through a longer path is a filtered view.
+  `GET /contractors/{c}/growers/{g}/plots` therefore does not give a plot a contractor.
+- **Single or array.** When the child also has its own root collection (`/growers`), the relation is an association
+  between independent parties: an optional array named after the parent in the plural. Otherwise it is a single
+  AT-URI named after the parent.
+- **Required or optional.** A single relation is required when the parent appears in every path of the resource.
+- Each relation's description lists the paths it was derived from. New upstream paths are picked up on regeneration.
+
+Not covered, because no path nests them: `plotFeature` (it refers to its plot through `properties.plotId`),
+`footprintDeclaration`, `supplier` and `contractor`.
+
 ## Tools
 
 ```sh
@@ -70,7 +96,8 @@ each field's description ("OpenAPI property name: …"):
 python3 tools/openapi2lexicon.py openapi/ecrop.yaml lexicons
 
 # convert an eCrop JSON payload into a record (scales floats, reshapes geometry, renames fields)
-python3 tools/openapi2record.py lexicons nl.agroconnect.ecrop.plot payload.json
+python3 tools/openapi2record.py lexicons nl.agroconnect.ecrop.plot payload.json \
+  grower=at://did:plc:.../nl.agroconnect.ecrop.grower/3k...
 
 # test: goat lint + parse, validate all OpenAPI examples as records, negative tests
 GOAT=/path/to/goat tests/run.sh
@@ -78,4 +105,5 @@ GOAT=/path/to/goat tests/run.sh
 
 `tests/run.sh` needs [goat](https://github.com/bluesky-social/goat), `jq` and Python 3 with PyYAML.
 `examples/openapi/` holds the examples taken from the OpenAPI document. `examples/records/` holds them converted to
-records, and `examples/map.tsv` says which record type each example is validated against.
+records, and `examples/map.tsv` says which record type each example is validated against and which relation
+URIs (placeholders in `did:example:farm`) are added to it.

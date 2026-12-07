@@ -22,18 +22,18 @@ python3 -I tools/openapi2lexicon.py openapi/ecrop.yaml "$LEX" >/dev/null || { ec
 
 # Positive: converted OpenAPI examples (list examples are split into their items).
 mkdir -p examples/records
-while IFS=$'\t' read -r ex nsid; do
+while IFS=$'\t' read -r ex nsid rels; do
   src=examples/openapi/$ex.json
   if [ "$(jq -r type "$src")" = array ]; then
     n=$(jq length "$src")
     for i in $(seq 0 $((n - 1))); do
       jq ".[$i]" "$src" >"$TMP/item.json"
-      python3 -I tools/openapi2record.py "$LEX" "$nsid" "$TMP/item.json" >"examples/records/${ex}_$i.json" 2>/dev/null
+      python3 -I tools/openapi2record.py "$LEX" "$nsid" "$TMP/item.json" $rels >"examples/records/${ex}_$i.json" 2>/dev/null
       "$GOAT" lex validate -c "$LEX" "examples/records/${ex}_$i.json" >/dev/null 2>&1 \
         && ok "validate $ex[$i] as $nsid" || bad "validate $ex[$i] as $nsid"
     done
   else
-    python3 -I tools/openapi2record.py "$LEX" "$nsid" "$src" >"examples/records/$ex.json" 2>/dev/null
+    python3 -I tools/openapi2record.py "$LEX" "$nsid" "$src" $rels >"examples/records/$ex.json" 2>/dev/null
     "$GOAT" lex validate -c "$LEX" "examples/records/$ex.json" >/dev/null 2>&1 \
       && ok "validate $ex as $nsid" || bad "validate $ex as $nsid"
   fi
@@ -55,6 +55,9 @@ negative "missing required"      grower_200 'del(.name)'
 negative "invalid datetime"      taskRequest '.startDateTime = "12-03-2025"'
 negative "wrong geometry union"  plotFeatureTopLevel_200_rfc7946 '.geometry["$type"] = "nl.agroconnect.ecrop.geo.defs#pointType"'
 negative "ring too short"        plotFeatureTopLevel_200_rfc7946 '.geometry.coordinates[0].positions |= .[0:3]'
+negative "missing required relation" plot_200 'del(.grower)'
+negative "relation not an AT-URI"     taskRequest '.plot = "https://example.com/plots/1"'
+negative "association not an array"   growers_200_0 '.suppliers = .suppliers[0]'
 
 [ $fail = 0 ] && echo "ALL TESTS PASSED" || echo "SOME TESTS FAILED"
 exit $fail

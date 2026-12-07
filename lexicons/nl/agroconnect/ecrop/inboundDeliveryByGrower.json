@@ -14,7 +14,8 @@
           "quantity",
           "product",
           "location",
-          "supplier"
+          "supplier",
+          "grower"
         ],
         "properties": {
           "thirdPartyIds": {
@@ -44,6 +45,11 @@
           "supplier": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#supplierDetails"
+          },
+          "grower": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the nl.agroconnect.ecrop.grower record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/inbound-deliveries."
           }
         }
       }

@@ -13,7 +13,8 @@
           "name",
           "plotType",
           "area",
-          "regulatorySoilType"
+          "regulatorySoilType",
+          "grower"
         ],
         "properties": {
           "thirdPartyIds": {
@@ -101,6 +102,11 @@
             ],
             "maxSize": 10000000,
             "description": "Raw remote party response this record was extracted from."
+          },
+          "grower": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "AT-URI of the nl.agroconnect.ecrop.grower record that is the parent of this record in the API path hierarchy. Derived from the API paths: /growers/{grower}/plots; /contractors/{contractor}/growers/{grower}/plots."
           }
         }
       }

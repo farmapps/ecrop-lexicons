@@ -80,5 +80,7 @@
       }
     ],
     "name": "De Tuinderij Honselersdijk"
-  }
+  },
+  "supplier": "at://did:example:farm/nl.agroconnect.ecrop.supplier/3lsupplier001",
+  "grower": "at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001"
 }
