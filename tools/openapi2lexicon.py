@@ -50,11 +50,11 @@ RECORDS = {  # record lexicon name -> OpenAPI schema used as record body
 }
 
 # Record properties that are not in the OpenAPI document (record name -> extra properties).
+SOURCE_BLOB = {"type": "blob", "accept": ["application/json", "application/xml"], "maxSize": 10000000,
+               "description": "Raw remote party response this record was extracted from."}
 RECORD_EXTRA_PROPERTIES = {
-    "plot": {
-        "source": {"type": "blob", "accept": ["application/json", "application/xml"], "maxSize": 10000000,
-                   "description": "Raw remote party response this record was extracted from."},
-    },
+    "plot": {"source": SOURCE_BLOB},
+    "task": {"source": SOURCE_BLOB},
 }
 
 # ---------------------------------------------------------------- spaces and permission sets
