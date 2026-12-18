@@ -52,22 +52,22 @@
           },
           "region": {
             "type": "string",
-            "description": "Region of a country the cultivation took place.\\nFor eCrop in The Netherlands for this code list code list nl.cl044 is used."
+            "description": "Region of a country the cultivation took place.\\nFor eCrop in The Netherlands for this code list code list nl.agroconnect.codelist.sugarBeetRegion (CL044) is used."
           },
           "useTitle": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#codeType",
-            "description": "Code to indicate the type of legal ownership of the field that is used for the crop. For eCrop in The Netherlands code list nl.cl412 is used for this"
+            "description": "Code to indicate the type of legal ownership of the field that is used for the crop. For eCrop in The Netherlands code list nl.agroconnect.codelist.rvoUseTitle (CL412) is used for this"
           },
           "productionType": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#codeType",
-            "description": "Indicates the intensity of growing the crop. In The Netherlands used to report to the MLNV-RVO authority. Code list: nl.cl255"
+            "description": "Indicates the intensity of growing the crop. In The Netherlands used to report to the MLNV-RVO authority. Code list: nl.agroconnect.codelist.cultivationOrder (CL255)"
           },
           "productionPurpose": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#codeType",
-            "description": "Indicator of the produce purpose the crop. For instance: fresh marked, animal feed, seed production, etc. Code list: nl.cl251"
+            "description": "Indicator of the produce purpose the crop. For instance: fresh marked, animal feed, seed production, etc. Code list: nl.agroconnect.codelist.cropProductionPurpose (CL251)"
           },
           "productionSequence": {
             "type": "ref",
@@ -76,7 +76,7 @@
           "regularOrOrganic": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#codeType",
-            "description": "Production protocol: indicates whether this crop is classified as grown organic or non-organic. Code list: nl.cl015"
+            "description": "Production protocol: indicates whether this crop is classified as grown organic or non-organic. Code list: nl.agroconnect.codelist.fieldPhase (CL015)"
           },
           "netArea": {
             "type": "ref",
@@ -86,12 +86,12 @@
           "growEnvironment": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#codeType",
-            "description": "Indicates in what type of environment the crop is grown; e.g. in the open air, in a greenhouse, etc. Code list: nl.cl299"
+            "description": "Indicates in what type of environment the crop is grown; e.g. in the open air, in a greenhouse, etc. Code list: nl.agroconnect.codelist.growthEnvironment (CL299)"
           },
           "growMedium": {
             "type": "ref",
             "ref": "nl.agroconnect.ecrop.defs#codeType",
-            "description": "Indicates in what medium the crop is rooted; for instance in soil, in substrate, on bark, etc. Code list: nl.cl300"
+            "description": "Indicates in what medium the crop is rooted; for instance in soil, in substrate, on bark, etc. Code list: nl.agroconnect.codelist.growthMedium (CL300)"
           },
           "trackTillage": {
             "type": "boolean",

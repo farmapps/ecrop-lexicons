@@ -13,7 +13,10 @@ The conversion is driven by the Lexicon schema:
 - GeoJSON coordinate arrays become position / ring objects;
 - renamed properties (see "OpenAPI property name" in the descriptions) are mapped back;
 - the server assigned `id` (PrimaryId) of the top level resource is dropped,
-  in atproto the AT-URI of the record identifies it.
+  in atproto the AT-URI of the record identifies it;
+- code list references use the code list lexicons of farmapps/codelists (tools/codelists.json): an AgroConnect
+  listId or schemeId (nl.agroconnect.codelist.cl020, nl.cl405, ...) becomes the lexicon NSID
+  (nl.agroconnect.codelist.unit) and the code its record key (MTK -> m2).
 """
 
 import json
@@ -23,6 +26,35 @@ import sys
 from decimal import Decimal
 
 RENAME_NOTE = re.compile(r"\(OpenAPI property name: '([^']+)'\)")
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "codelists.json")) as _fh:
+    CODELISTS = json.load(_fh)
+# nl.agroconnect.codelist.cl020, nl.agroconnect.cl127, nl.cl405, cl902, and the typo nl.agroconnect.codelist.c300
+OLD_CODELIST_ID = re.compile(r"(?:nl\.(?:agr?o?connect\.)?(?:codelist\.)?)?[cC][lL]?(\d{3})")
+
+
+def map_codelists(data):
+    """Rewrite AgroConnect code list references (listId / schemeId + content) to the code list lexicons."""
+    if isinstance(data, list):
+        return [map_codelists(d) for d in data]
+    if not isinstance(data, dict):
+        return data
+    data = {k: map_codelists(v) for k, v in data.items()}
+    for field in ("listId", "schemeId"):
+        m = OLD_CODELIST_ID.fullmatch(data.get(field) or "")
+        if not m:
+            if re.fullmatch(r"nl\.agroconnect\.codelist\.cl\w+", data.get(field) or ""):
+                print(f"note: unknown code list {data[field]!r} kept", file=sys.stderr)
+            continue
+        cl = f"CL{m.group(1)}"
+        if cl not in CODELISTS["lists"]:
+            sys.exit(f"code list {cl} ({data[field]}) is not in tools/codelists.json")
+        entry = CODELISTS["lists"][cl]
+        if entry["lexicon"]:
+            data[field] = f"{CODELISTS['prefix']}.{entry['lexicon']}"
+            if isinstance(data.get("content"), str):
+                data["content"] = entry.get("keys", {}).get(data["content"], data["content"])
+    return data
 
 
 class Catalog:
@@ -136,6 +168,7 @@ def main(lex_dir, record_nsid, path, *relations):
                    for f in record_schema["properties"].values())
     if isinstance(data.get("id"), dict) and not keeps_id:  # server assigned PrimaryId
         data.pop("id")
+    data = map_codelists(data)
     record = {"$type": record_nsid, **Converter(catalog).convert(data, record_schema, record_nsid)}
     for rel in relations:
         prop, _, uri = rel.partition("=")

@@ -14,21 +14,21 @@
     "scaleFactor": 0,
     "content": 6000,
     "unitCode": {
-      "content": "MTK",
-      "listId": "nl.agroconnect.codelist.cl020"
+      "content": "m2",
+      "listId": "nl.agroconnect.codelist.unit"
     }
   },
   "regularOrOrganic": {
     "content": "REGULAR",
-    "listId": "nl.agroconnect.codelist.cl015"
+    "listId": "nl.agroconnect.codelist.fieldPhase"
   },
   "localSoilType": {
     "content": "CLAY",
-    "listId": "nl.agroconnect.codelist.cl405"
+    "listId": "nl.agroconnect.codelist.soilTextureClass"
   },
   "regulatorySoilType": {
     "content": "CLAY",
-    "listId": "nl.agroconnect.codelist.cl405"
+    "listId": "nl.agroconnect.codelist.soilTextureClass"
   },
   "country": {
     "content": "NL",
@@ -36,7 +36,7 @@
   },
   "landUseCategory": {
     "content": "ARL",
-    "listId": "nl.agroconnect.codelist.cl961"
+    "listId": "nl.agroconnect.codelist.rvoCropCategory"
   },
   "grower": "at://did:example:farm/nl.agroconnect.ecrop.grower/3lgrower00001"
 }

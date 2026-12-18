@@ -67,6 +67,15 @@ each field's description ("OpenAPI property name: …"):
 - `uniqueItems` and string `pattern` cannot be expressed in Lexicon.
 - Record properties that are not in the OpenAPI document are added through `RECORD_EXTRA_PROPERTIES` in the
   generator: `plot.source` and `task.source`, an optional blob with the raw remote party response the record was extracted from.
+- **Code lists.** The AgroConnect code lists are referred to by their lexicon NSID from
+  [farmapps/codelists](https://github.com/farmapps/codelists), not by the CLnnn ids of `ecrop.yaml`. The table is
+  [tools/codelists.json](tools/codelists.json), built from a codelists checkout by `tools/build_codelists.py`:
+  - descriptions: `nl.cl405` becomes `nl.agroconnect.codelist.soilTextureClass (CL405)`;
+  - records (`openapi2record.py`): `listId` and `schemeId` become the lexicon NSID, and the code becomes the
+    record key of the entry: `{"listId": "nl.agroconnect.codelist.cl020", "content": "MTK"}` becomes
+    `{"listId": "nl.agroconnect.codelist.unit", "content": "m2"}`. Only the unit (CL020) and nutrient (CL363)
+    lists have record keys that differ from their codes;
+  - CL962 (equipment type) is not in farmapps/codelists yet and keeps its id.
 
 ## Relations
 
@@ -109,9 +118,12 @@ Not covered, because no path nests them: `footprintDeclaration`, `supplier` and 
 # regenerate the lexicons
 python3 tools/openapi2lexicon.py openapi/ecrop.yaml lexicons
 
-# convert an eCrop JSON payload into a record (scales floats, reshapes geometry, renames fields)
+# convert an eCrop JSON payload into a record (scales floats, reshapes geometry, renames fields, maps code lists)
 python3 tools/openapi2record.py lexicons nl.agroconnect.ecrop.plot payload.json \
   grower=at://did:plc:.../nl.agroconnect.ecrop.grower/3k...
+
+# rebuild tools/codelists.json from a checkout of https://github.com/farmapps/codelists
+python3 tools/build_codelists.py ../codelists
 
 # test: goat lint + parse, validate all OpenAPI examples as records, negative tests
 GOAT=/path/to/goat tests/run.sh

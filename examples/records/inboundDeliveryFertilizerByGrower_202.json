@@ -12,7 +12,7 @@
     "content": 1200,
     "unitCode": {
       "content": "kg",
-      "listId": "nl.agroconnect.codelist.cl020"
+      "listId": "nl.agroconnect.codelist.unit"
     }
   },
   "product": {
@@ -30,43 +30,43 @@
     "additionalProductProperties": [
       {
         "code": {
-          "content": "1",
-          "listId": "nl.agroconnect.codelist.cl363"
+          "content": "N-total",
+          "listId": "nl.agroconnect.codelist.nutrient"
         },
         "measureValue": {
           "scaleFactor": 0,
           "content": 10,
           "unitCode": {
-            "content": "P1",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "percent",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       },
       {
         "code": {
-          "content": "14",
-          "listId": "nl.agroconnect.codelist.cl363"
+          "content": "P2O5-ws",
+          "listId": "nl.agroconnect.codelist.nutrient"
         },
         "measureValue": {
           "scaleFactor": 0,
           "content": 12,
           "unitCode": {
-            "content": "P1",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "percent",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       },
       {
         "code": {
-          "content": "19",
-          "listId": "nl.agroconnect.codelist.cl363"
+          "content": "K2O-ws",
+          "listId": "nl.agroconnect.codelist.nutrient"
         },
         "measureValue": {
           "scaleFactor": 0,
           "content": 18,
           "unitCode": {
-            "content": "P1",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "percent",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       }

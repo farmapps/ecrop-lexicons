@@ -58,11 +58,11 @@
       "scaleFactor": 0,
       "species": {
         "content": "Solanum lycopersicum",
-        "listId": "nl.agroconnect.codelist.cl263"
+        "listId": "nl.agroconnect.codelist.cropType"
       },
       "variety": {
         "content": "Merlice",
-        "listId": "nl.agroconnect.codelist.cl232"
+        "listId": "nl.agroconnect.codelist.cropVariety"
       },
       "percentageInMix": 100
     },
@@ -70,11 +70,11 @@
       {
         "code": {
           "content": "GROWING_SYSTEM",
-          "listId": "nl.agroconnect.codelist.cl265"
+          "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "codeValue": {
           "content": "SOILLESS",
-          "listId": "nl.agroconnect.codelist.cl299"
+          "listId": "nl.agroconnect.codelist.growthEnvironment"
         }
       }
     ]
@@ -103,14 +103,14 @@
       {
         "code": {
           "content": "GREENHOUSE_AREA",
-          "listId": "nl.agroconnect.codelist.cl265"
+          "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "measureValue": {
           "scaleFactor": 0,
           "content": 6000,
           "unitCode": {
-            "content": "MTK",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "m2",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       }
@@ -121,14 +121,14 @@
       {
         "code": {
           "content": "GROWING_PERIOD",
-          "listId": "nl.agroconnect.codelist.cl265"
+          "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "measureValue": {
           "scaleFactor": 0,
           "content": 40,
           "unitCode": {
             "content": "WEE",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       }
@@ -150,8 +150,8 @@
           "scaleFactor": -1,
           "content": 12,
           "unitCode": {
-            "content": "KGM",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "kg",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         },
         "substances": [
@@ -169,8 +169,8 @@
               "scaleFactor": -2,
               "content": 12,
               "unitCode": {
-                "content": "KGM",
-                "listId": "nl.agroconnect.codelist.cl020"
+                "content": "kg",
+                "listId": "nl.agroconnect.codelist.unit"
               }
             }
           }
@@ -192,14 +192,14 @@
         },
         "fertilizerType": {
           "content": "MINERAL",
-          "listId": "nl.agroconnect.codelist.cl271"
+          "listId": "nl.agroconnect.codelist.allocationType"
         },
         "quantity": {
           "scaleFactor": 0,
           "content": 450,
           "unitCode": {
-            "content": "KGM",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "kg",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         },
         "nutrients": [
@@ -217,8 +217,8 @@
               "scaleFactor": -1,
               "content": 1215,
               "unitCode": {
-                "content": "KGM",
-                "listId": "nl.agroconnect.codelist.cl020"
+                "content": "kg",
+                "listId": "nl.agroconnect.codelist.unit"
               }
             }
           }
@@ -232,28 +232,28 @@
       {
         "energyType": {
           "content": "ELECTRICITY_CONSUMED",
-          "listId": "nl.agroconnect.codelist.cl271"
+          "listId": "nl.agroconnect.codelist.allocationType"
         },
         "quantity": {
           "scaleFactor": 0,
           "content": 52000,
           "unitCode": {
-            "content": "KWH",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "kWh",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       },
       {
         "energyType": {
           "content": "NATURAL_GAS_CONSUMED",
-          "listId": "nl.agroconnect.codelist.cl271"
+          "listId": "nl.agroconnect.codelist.allocationType"
         },
         "quantity": {
           "scaleFactor": 0,
           "content": 45000,
           "unitCode": {
-            "content": "MTQ",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "m3",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       }
@@ -265,14 +265,14 @@
       {
         "waterConsumptionType": {
           "content": "RAINWATER",
-          "listId": "nl.agroconnect.codelist.cl271"
+          "listId": "nl.agroconnect.codelist.allocationType"
         },
         "quantity": {
           "scaleFactor": 0,
           "content": 4200,
           "unitCode": {
-            "content": "MTQ",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "m3",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       }
@@ -284,7 +284,7 @@
       {
         "code": {
           "content": "WASTE_TREATMENT",
-          "listId": "nl.agroconnect.codelist.cl265"
+          "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "stringValue": "composted"
       }
@@ -295,14 +295,14 @@
       {
         "code": {
           "content": "TRANSPORT_DISTANCE",
-          "listId": "nl.agroconnect.codelist.cl265"
+          "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "measureValue": {
           "scaleFactor": 0,
           "content": 35,
           "unitCode": {
-            "content": "KMT",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "km",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       }
@@ -313,14 +313,14 @@
       {
         "additionalProductType": {
           "content": "PACKAGING",
-          "listId": "nl.agroconnect.codelist.cl271"
+          "listId": "nl.agroconnect.codelist.allocationType"
         },
         "quantity": {
           "scaleFactor": 0,
           "content": 5000,
           "unitCode": {
-            "content": "KGM",
-            "listId": "nl.agroconnect.codelist.cl020"
+            "content": "kg",
+            "listId": "nl.agroconnect.codelist.unit"
           }
         }
       }

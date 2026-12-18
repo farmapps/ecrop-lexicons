@@ -57,6 +57,29 @@ RECORD_EXTRA_PROPERTIES = {
     "task": {"source": SOURCE_BLOB},
 }
 
+# ---------------------------------------------------------------- code lists
+# The AgroConnect code lists are published as atproto record lexicons, one per list
+# (https://github.com/farmapps/codelists). Descriptions refer to the lists by their new NSID instead of the CLnnn ids
+# of ecrop.yaml (nl.clNNN, nl.agroconnect.codelist.clNNN, ...). The table is tools/codelists.json (built by
+# tools/build_codelists.py); a list without a lexicon keeps its CLnnn id. A CLnnn id that is not in the table fails
+# the generation, so a new upstream reference forces an explicit choice.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "codelists.json")) as _fh:
+    _CODELIST_TABLE = json.load(_fh)
+CODELISTS = {cl: entry["lexicon"] for cl, entry in _CODELIST_TABLE["lists"].items()}
+CODELIST_PREFIX = _CODELIST_TABLE["prefix"]
+# nl.cl044, nl.agroconnect.cl127, nl.agroconnect.codelist.cl020, nl.agrconnect.codelist.cl265 (sic), cl902
+CODELIST_REF = re.compile(r"\b(?:nl\.(?:agr?o?connect\.)?(?:codelist\.)?)?[cC][lL](\d{3})\b")
+
+
+def rename_codelists(text):
+    def new_name(m):
+        cl = f"CL{m.group(1)}"
+        if cl not in CODELISTS:
+            raise ValueError(f"code list {cl} ({m.group(0)!r}) is not in CODELISTS")
+        return f"{CODELIST_PREFIX}.{CODELISTS[cl]} ({cl})" if CODELISTS[cl] else m.group(0)
+    return CODELIST_REF.sub(new_name, text)
+
+
 # ---------------------------------------------------------------- spaces and permission sets
 # Proposal, see docs/spaces-proposal.md: a farm is an Atmosphere Group (org.atgrp, https://www.atmospheregroups.org)
 # and the space types below are its eCrop modality spaces. Every record type is placed either in a space type or in
@@ -180,7 +203,7 @@ class Converter:
     @staticmethod
     def describe(schema):
         d = schema.get("description") or schema.get("title")
-        return d.replace("\r\n", "\n").strip() if isinstance(d, str) else None
+        return rename_codelists(d.replace("\r\n", "\n").strip()) if isinstance(d, str) else None
 
     @staticmethod
     def ref_target(schema):

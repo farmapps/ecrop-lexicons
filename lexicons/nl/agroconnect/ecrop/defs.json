@@ -139,7 +139,7 @@
         "unitCode": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "The code that refers to the standard unit or dimension to express the value of this measurement. E.g. kg for kilogram.\nlistId: nl.agroconnect.codelist.cl020"
+          "description": "The code that refers to the standard unit or dimension to express the value of this measurement. E.g. kg for kilogram.\nlistId: nl.agroconnect.codelist.unit (CL020)"
         },
         "scaleFactor": {
           "type": "integer",
@@ -156,7 +156,7 @@
         "code": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Content and listId of the code list that contains the coding of characteristics for a specific domain:\n\nFor instance:\nThe code list id for crop and operations characteristics for arable farming is nl.agrconnect.codelist.cl265."
+          "description": "Content and listId of the code list that contains the coding of characteristics for a specific domain:\n\nFor instance:\nThe code list id for crop and operations characteristics for arable farming is nl.agroconnect.codelist.cropFieldCharacteristic (CL265)."
         },
         "issueDate": {
           "type": "ref",
@@ -1069,22 +1069,22 @@
         },
         "region": {
           "type": "string",
-          "description": "Region of a country the cultivation took place.\\nFor eCrop in The Netherlands for this code list code list nl.cl044 is used."
+          "description": "Region of a country the cultivation took place.\\nFor eCrop in The Netherlands for this code list code list nl.agroconnect.codelist.sugarBeetRegion (CL044) is used."
         },
         "useTitle": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Code to indicate the type of legal ownership of the field that is used for the crop. For eCrop in The Netherlands code list nl.cl412 is used for this"
+          "description": "Code to indicate the type of legal ownership of the field that is used for the crop. For eCrop in The Netherlands code list nl.agroconnect.codelist.rvoUseTitle (CL412) is used for this"
         },
         "productionType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates the intensity of growing the crop. In The Netherlands used to report to the MLNV-RVO authority. Code list: nl.cl255"
+          "description": "Indicates the intensity of growing the crop. In The Netherlands used to report to the MLNV-RVO authority. Code list: nl.agroconnect.codelist.cultivationOrder (CL255)"
         },
         "productionPurpose": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicator of the produce purpose the crop. For instance: fresh marked, animal feed, seed production, etc. Code list: nl.cl251"
+          "description": "Indicator of the produce purpose the crop. For instance: fresh marked, animal feed, seed production, etc. Code list: nl.agroconnect.codelist.cropProductionPurpose (CL251)"
         },
         "productionSequence": {
           "type": "ref",
@@ -1093,7 +1093,7 @@
         "regularOrOrganic": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Production protocol: indicates whether this crop is classified as grown organic or non-organic. Code list: nl.cl015"
+          "description": "Production protocol: indicates whether this crop is classified as grown organic or non-organic. Code list: nl.agroconnect.codelist.fieldPhase (CL015)"
         },
         "netArea": {
           "type": "ref",
@@ -1103,12 +1103,12 @@
         "growEnvironment": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates in what type of environment the crop is grown; e.g. in the open air, in a greenhouse, etc. Code list: nl.cl299"
+          "description": "Indicates in what type of environment the crop is grown; e.g. in the open air, in a greenhouse, etc. Code list: nl.agroconnect.codelist.growthEnvironment (CL299)"
         },
         "growMedium": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates in what medium the crop is rooted; for instance in soil, in substrate, on bark, etc. Code list: nl.cl300"
+          "description": "Indicates in what medium the crop is rooted; for instance in soil, in substrate, on bark, etc. Code list: nl.agroconnect.codelist.growthMedium (CL300)"
         },
         "trackTillage": {
           "type": "boolean",
@@ -1176,22 +1176,22 @@
         },
         "region": {
           "type": "string",
-          "description": "Region of a country the cultivation took place.\\nFor eCrop in The Netherlands for this code list code list nl.cl044 is used."
+          "description": "Region of a country the cultivation took place.\\nFor eCrop in The Netherlands for this code list code list nl.agroconnect.codelist.sugarBeetRegion (CL044) is used."
         },
         "useTitle": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Code to indicate the type of legal ownership of the field that is used for the crop. For eCrop in The Netherlands code list nl.cl412 is used for this"
+          "description": "Code to indicate the type of legal ownership of the field that is used for the crop. For eCrop in The Netherlands code list nl.agroconnect.codelist.rvoUseTitle (CL412) is used for this"
         },
         "productionType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates the intensity of growing the crop. In The Netherlands used to report to the MLNV-RVO authority. Code list: nl.cl255"
+          "description": "Indicates the intensity of growing the crop. In The Netherlands used to report to the MLNV-RVO authority. Code list: nl.agroconnect.codelist.cultivationOrder (CL255)"
         },
         "productionPurpose": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicator of the produce purpose the crop. For instance: fresh marked, animal feed, seed production, etc. Code list: nl.cl251"
+          "description": "Indicator of the produce purpose the crop. For instance: fresh marked, animal feed, seed production, etc. Code list: nl.agroconnect.codelist.cropProductionPurpose (CL251)"
         },
         "productionSequence": {
           "type": "ref",
@@ -1200,7 +1200,7 @@
         "regularOrOrganic": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Production protocol: indicates whether this crop is classified as grown organic or non-organic. Code list: nl.cl015"
+          "description": "Production protocol: indicates whether this crop is classified as grown organic or non-organic. Code list: nl.agroconnect.codelist.fieldPhase (CL015)"
         },
         "netArea": {
           "type": "ref",
@@ -1210,12 +1210,12 @@
         "growEnvironment": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates in what type of environment the crop is grown; e.g. in the open air, in a greenhouse, etc. Code list: nl.cl299"
+          "description": "Indicates in what type of environment the crop is grown; e.g. in the open air, in a greenhouse, etc. Code list: nl.agroconnect.codelist.growthEnvironment (CL299)"
         },
         "growMedium": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates in what medium the crop is rooted; for instance in soil, in substrate, on bark, etc. Code list: nl.cl300"
+          "description": "Indicates in what medium the crop is rooted; for instance in soil, in substrate, on bark, etc. Code list: nl.agroconnect.codelist.growthMedium (CL300)"
         },
         "trackTillage": {
           "type": "boolean",
@@ -1247,12 +1247,12 @@
         "species": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Code of the plant species, at the aggregation level of potato, sugar beet, onion, etc. For eCrop in The Netherlands, code list nl.cl263 is used for crop species."
+          "description": "Code of the plant species, at the aggregation level of potato, sugar beet, onion, etc. For eCrop in The Netherlands, code list nl.agroconnect.codelist.cropType (CL263) is used for crop species."
         },
         "variety": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Identification of the variety of the type of crop that is grown. For eCrop in The Netherlands code list nl.cl232 is used."
+          "description": "Identification of the variety of the type of crop that is grown. For eCrop in The Netherlands code list nl.agroconnect.codelist.cropVariety (CL232) is used."
         },
         "percentageInMix": {
           "type": "integer",
@@ -1320,17 +1320,17 @@
         "regularOrOrganic": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates whether this plot is classified for organic production or not.\nProduction protocol: indicates whether this plot is classified  for organic production or not.\nCode list: nl.cl015"
+          "description": "Indicates whether this plot is classified for organic production or not.\nProduction protocol: indicates whether this plot is classified  for organic production or not.\nCode list: nl.agroconnect.codelist.fieldPhase (CL015)"
         },
         "localSoilType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Code for the soil type, as used for a specific use case.\nLocalSoilType code consists of the reference to the code list that is being used plus the code from this code list.\nFor eCrop in arable farming in The Netherlands, code list nl.cl405 is used"
+          "description": "Code for the soil type, as used for a specific use case.\nLocalSoilType code consists of the reference to the code list that is being used plus the code from this code list.\nFor eCrop in arable farming in The Netherlands, code list nl.agroconnect.codelist.soilTextureClass (CL405) is used"
         },
         "regulatorySoilType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Code for the soil type, as subscribed by a regulatory authority (e.g. MLNV-RVO in the Netherlands).\nFor eCrop in The Netherlands code list nl.cl405 is used."
+          "description": "Code for the soil type, as subscribed by a regulatory authority (e.g. MLNV-RVO in the Netherlands).\nFor eCrop in The Netherlands code list nl.agroconnect.codelist.soilTextureClass (CL405) is used."
         },
         "alternativeName": {
           "type": "string",
@@ -1348,7 +1348,7 @@
         "landUseCategory": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "The land use category of this plot.\nCode list: nl.agroconnect.codelist.cl961. Possible values: ARL (Arable Land), GRL (Grassland), FLL (Fallow Land) and NTA (Natural Area)."
+          "description": "The land use category of this plot.\nCode list: nl.agroconnect.codelist.rvoCropCategory (CL961). Possible values: ARL (Arable Land), GRL (Grassland), FLL (Fallow Land) and NTA (Natural Area)."
         },
         "cropCode": {
           "type": "ref",
@@ -1410,17 +1410,17 @@
         "regularOrOrganic": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicates whether this plot is classified for organic production or not.\nProduction protocol: indicates whether this plot is classified  for organic production or not.\nCode list: nl.cl015"
+          "description": "Indicates whether this plot is classified for organic production or not.\nProduction protocol: indicates whether this plot is classified  for organic production or not.\nCode list: nl.agroconnect.codelist.fieldPhase (CL015)"
         },
         "localSoilType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Code for the soil type, as used for a specific use case.\nLocalSoilType code consists of the reference to the code list that is being used plus the code from this code list.\nFor eCrop in arable farming in The Netherlands, code list nl.cl405 is used"
+          "description": "Code for the soil type, as used for a specific use case.\nLocalSoilType code consists of the reference to the code list that is being used plus the code from this code list.\nFor eCrop in arable farming in The Netherlands, code list nl.agroconnect.codelist.soilTextureClass (CL405) is used"
         },
         "regulatorySoilType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Code for the soil type, as subscribed by a regulatory authority (e.g. MLNV-RVO in the Netherlands).\nFor eCrop in The Netherlands code list nl.cl405 is used."
+          "description": "Code for the soil type, as subscribed by a regulatory authority (e.g. MLNV-RVO in the Netherlands).\nFor eCrop in The Netherlands code list nl.agroconnect.codelist.soilTextureClass (CL405) is used."
         },
         "alternativeName": {
           "type": "string",
@@ -1438,7 +1438,7 @@
         "landUseCategory": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "The land use category of this plot.\nCode list: nl.agroconnect.codelist.cl961. Possible values: ARL (Arable Land), GRL (Grassland), FLL (Fallow Land) and NTA (Natural Area)."
+          "description": "The land use category of this plot.\nCode list: nl.agroconnect.codelist.rvoCropCategory (CL961). Possible values: ARL (Arable Land), GRL (Grassland), FLL (Fallow Land) and NTA (Natural Area)."
         },
         "cropCode": {
           "type": "ref",
@@ -1643,12 +1643,12 @@
         "operationType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "The type of operation. Code list Id for arable farming: nl.agroconnect.cl127 (OpenAPI property name: 'type')"
+          "description": "The type of operation. Code list Id for arable farming: nl.agroconnect.codelist.operationType (CL127) (OpenAPI property name: 'type')"
         },
         "technique": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Examples for Crop Production: The CulturalPractise \\\"weed control\\\" can be realized by one of various OperationTechniques like spraying, row cultivation, manual hoeing, etc. \\r\\nCode list Id for arable farming: nl.cl127 (or nl.cl293)"
+          "description": "Examples for Crop Production: The CulturalPractise \\\"weed control\\\" can be realized by one of various OperationTechniques like spraying, row cultivation, manual hoeing, etc. \\r\\nCode list Id for arable farming: nl.agroconnect.codelist.operationType (CL127) (or nl.agroconnect.codelist.culturalPracticeDetail (CL293))"
         },
         "status": {
           "type": "ref",
@@ -1727,7 +1727,7 @@
         "allocationType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicator for the type of input or output that is used or delivered by this operation. For instance: \n- \"FERTIL\" = fertilizer\n- \"PROTEC\" = crop protection product\n- \"ENERG\" = energy, etc. \nFor this AgroConnect code list nl.agroconnect.codelist.cl271 is used. (OpenAPI property name: 'type')"
+          "description": "Indicator for the type of input or output that is used or delivered by this operation. For instance: \n- \"FERTIL\" = fertilizer\n- \"PROTEC\" = crop protection product\n- \"ENERG\" = energy, etc. \nFor this AgroConnect code list nl.agroconnect.codelist.allocationType (CL271) is used. (OpenAPI property name: 'type')"
         },
         "quantity": {
           "type": "ref",
@@ -1784,7 +1784,7 @@
         "allocationType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicator for the type of input or output that is used or delivered by this operation. For instance: \n- \"FERTIL\" = fertilizer\n- \"PROTEC\" = crop protection product\n- \"ENERG\" = energy, etc. \nFor this AgroConnect code list nl.agroconnect.codelist.cl271 is used. (OpenAPI property name: 'type')"
+          "description": "Indicator for the type of input or output that is used or delivered by this operation. For instance: \n- \"FERTIL\" = fertilizer\n- \"PROTEC\" = crop protection product\n- \"ENERG\" = energy, etc. \nFor this AgroConnect code list nl.agroconnect.codelist.allocationType (CL271) is used. (OpenAPI property name: 'type')"
         },
         "quantity": {
           "type": "ref",
@@ -1845,7 +1845,7 @@
         "code": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Identification of the component of the composed product.\nCode list: nl.agroconnect.codelist.cl363"
+          "description": "Identification of the component of the composed product.\nCode list: nl.agroconnect.codelist.nutrient (CL363)"
         },
         "name": {
           "type": "string",
@@ -1881,7 +1881,7 @@
         "allocationType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Indicator for the type of input or output that is used or delivered by this operation. For instance: \n- \"FERTIL\" = fertilizer\n- \"PROTEC\" = crop protection product\n- \"ENERG\" = energy, etc. \nFor this AgroConnect code list nl.agroconnect.codelist.cl271 is used. (OpenAPI property name: 'type')"
+          "description": "Indicator for the type of input or output that is used or delivered by this operation. For instance: \n- \"FERTIL\" = fertilizer\n- \"PROTEC\" = crop protection product\n- \"ENERG\" = energy, etc. \nFor this AgroConnect code list nl.agroconnect.codelist.allocationType (CL271) is used. (OpenAPI property name: 'type')"
         },
         "quantity": {
           "type": "ref",
@@ -2746,7 +2746,7 @@
         "energyType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Type of the produced and consumed energy. Codelist id cl902 (OpenAPI property name: 'type')"
+          "description": "Type of the produced and consumed energy. Codelist id nl.agroconnect.codelist.fuelType (CL902) (OpenAPI property name: 'type')"
         },
         "quantity": {
           "type": "ref",
@@ -2766,7 +2766,7 @@
         "waterConsumptionType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Type of the applied water according to codelist nl.agroconnect.codelist.cl060 (OpenAPI property name: 'type')"
+          "description": "Type of the applied water according to codelist nl.agroconnect.codelist.waterType (CL060) (OpenAPI property name: 'type')"
         },
         "quantity": {
           "type": "ref",
@@ -2786,7 +2786,7 @@
         "additionalProductType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Type of the applied additional product according to codelist nl.agroconnect.codelist.cl060 (OpenAPI property name: 'type')"
+          "description": "Type of the applied additional product according to codelist nl.agroconnect.codelist.waterType (CL060) (OpenAPI property name: 'type')"
         },
         "quantity": {
           "type": "ref",

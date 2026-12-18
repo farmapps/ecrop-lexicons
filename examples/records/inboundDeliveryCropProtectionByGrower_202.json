@@ -11,8 +11,8 @@
     "scaleFactor": 0,
     "content": 1,
     "unitCode": {
-      "content": "LTR",
-      "listId": "nl.agroconnect.codelist.cl020"
+      "content": "L",
+      "listId": "nl.agroconnect.codelist.unit"
     }
   },
   "product": {

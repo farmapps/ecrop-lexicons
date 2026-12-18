@@ -23,19 +23,19 @@
       "endDateTime": "2025-03-12T11:10:00+02:00",
       "operationType": {
         "content": "SPRAYING",
-        "listId": "nl.agroconnect.codelist.cl127"
+        "listId": "nl.agroconnect.codelist.operationType"
       },
       "technique": {
         "content": "SPRAYING",
-        "listId": "nl.agroconnect.codelist.cl302"
+        "listId": "nl.agroconnect.codelist.trackTillage"
       },
       "status": "COMPLETED",
       "area": {
         "scaleFactor": 0,
         "content": 10200,
         "unitCode": {
-          "content": "MTK",
-          "listId": "nl.agroconnect.codelist.cl020"
+          "content": "m2",
+          "listId": "nl.agroconnect.codelist.unit"
         }
       }
     }
@@ -57,21 +57,21 @@
         "scaleFactor": 0,
         "content": 6000,
         "unitCode": {
-          "content": "MTK",
-          "listId": "nl.agroconnect.codelist.cl020"
+          "content": "m2",
+          "listId": "nl.agroconnect.codelist.unit"
         }
       },
       "regularOrOrganic": {
         "content": "REGULAR",
-        "listId": "nl.agroconnect.codelist.cl015"
+        "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "country": {
         "content": "NL",
@@ -79,7 +79,7 @@
       },
       "landUseCategory": {
         "content": "ARL",
-        "listId": "nl.agroconnect.codelist.cl961"
+        "listId": "nl.agroconnect.codelist.rvoCropCategory"
       }
     },
     {
@@ -97,21 +97,21 @@
         "scaleFactor": 0,
         "content": 4200,
         "unitCode": {
-          "content": "MTK",
-          "listId": "nl.agroconnect.codelist.cl020"
+          "content": "m2",
+          "listId": "nl.agroconnect.codelist.unit"
         }
       },
       "regularOrOrganic": {
         "content": "REGULAR",
-        "listId": "nl.agroconnect.codelist.cl015"
+        "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "country": {
         "content": "NL",
@@ -119,7 +119,7 @@
       },
       "landUseCategory": {
         "content": "ARL",
-        "listId": "nl.agroconnect.codelist.cl961"
+        "listId": "nl.agroconnect.codelist.rvoCropCategory"
       }
     }
   ],

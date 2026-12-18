@@ -17,36 +17,36 @@
   "region": "string",
   "useTitle": {
     "content": "string",
-    "listId": "nl.agroconnect.codelist.cl412"
+    "listId": "nl.agroconnect.codelist.rvoUseTitle"
   },
   "productionType": {
     "content": "string",
-    "listId": "nl.agroconnect.codelist.cl255"
+    "listId": "nl.agroconnect.codelist.cultivationOrder"
   },
   "productionPurpose": {
     "content": "string",
-    "listId": "nl.agroconnect.codelist.cl251"
+    "listId": "nl.agroconnect.codelist.cropProductionPurpose"
   },
   "productionSequence": "MAIN_CROP",
   "regularOrOrganic": {
     "content": "string",
-    "listId": "nl.agroconnect.codelist.cl015"
+    "listId": "nl.agroconnect.codelist.fieldPhase"
   },
   "netArea": {
     "scaleFactor": 0,
     "content": 6000,
     "unitCode": {
-      "content": "MTK",
-      "listId": "nl.agroconnect.codelist.cl020"
+      "content": "m2",
+      "listId": "nl.agroconnect.codelist.unit"
     }
   },
   "growEnvironment": {
     "content": "string",
-    "listId": "nl.agroconnect.codelist.cl299"
+    "listId": "nl.agroconnect.codelist.growthEnvironment"
   },
   "growMedium": {
     "content": "string",
-    "listId": "nl.agroconnect.codelist.cl300"
+    "listId": "nl.agroconnect.codelist.growthMedium"
   },
   "trackTillage": false,
   "plantSpecies": [
@@ -54,11 +54,11 @@
       "scaleFactor": 0,
       "species": {
         "content": "1010101",
-        "listId": "nl.agroconnect.codelist.cl263"
+        "listId": "nl.agroconnect.codelist.cropType"
       },
       "variety": {
         "content": "01201",
-        "listId": "nl.agroconnect.codelist.cl232"
+        "listId": "nl.agroconnect.codelist.cropVariety"
       }
     }
   ],
@@ -82,21 +82,21 @@
         "scaleFactor": 0,
         "content": 2500,
         "unitCode": {
-          "content": "MTK",
-          "listId": "nl.agroconnect.codelist.cl020"
+          "content": "m2",
+          "listId": "nl.agroconnect.codelist.unit"
         }
       },
       "regularOrOrganic": {
         "content": "REGULAR",
-        "listId": "nl.agroconnect.codelist.cl015"
+        "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       }
     },
     {
@@ -118,21 +118,21 @@
         "scaleFactor": 0,
         "content": 3500,
         "unitCode": {
-          "content": "MTK",
-          "listId": "nl.agroconnect.codelist.cl020"
+          "content": "m2",
+          "listId": "nl.agroconnect.codelist.unit"
         }
       },
       "regularOrOrganic": {
         "content": "REGULAR",
-        "listId": "nl.agroconnect.codelist.cl015"
+        "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
         "content": "CLAY",
-        "listId": "nl.agroconnect.codelist.cl405"
+        "listId": "nl.agroconnect.codelist.soilTextureClass"
       }
     }
   ],

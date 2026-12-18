@@ -39,8 +39,8 @@
       "scaleFactor": 0,
       "content": 6000,
       "unitCode": {
-        "content": "MTK",
-        "listId": "nl.agroconnect.codelist.cl020"
+        "content": "m2",
+        "listId": "nl.agroconnect.codelist.unit"
       }
     },
     "entryPoint": {
