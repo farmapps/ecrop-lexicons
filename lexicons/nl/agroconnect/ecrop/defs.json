@@ -1617,7 +1617,6 @@
         "thirdPartyIds",
         "name",
         "startDateTime",
-        "operationType",
         "status"
       ],
       "properties": {
@@ -1643,12 +1642,17 @@
         "operationType": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "The type of operation. Code list Id for arable farming: nl.agroconnect.codelist.operationType (CL127) (OpenAPI property name: 'type')"
+          "description": "The type of operation. Code list Id for arable farming: nl.agroconnect.codelist.operationType (CL127). Legacy: an operation is described by culturalPracticeDetail and technique; operationType is the CL127 code of that pair, written for systems that still use CL127. Optional, but readers should expect older records to have only operationType. (OpenAPI property name: 'type')"
+        },
+        "culturalPracticeDetail": {
+          "type": "ref",
+          "ref": "#codeType",
+          "description": "What was done: the level-2 cultural practice, e.g. 402 Chemical weed control. Code list: nl.agroconnect.codelist.culturalPracticeDetail (CL293), whose entries name their level-1 practice (nl.agroconnect.codelist.culturalPractice, CL291). With technique it replaces operationType."
         },
         "technique": {
           "type": "ref",
           "ref": "#codeType",
-          "description": "Examples for Crop Production: The CulturalPractise \\\"weed control\\\" can be realized by one of various OperationTechniques like spraying, row cultivation, manual hoeing, etc. \\r\\nCode list Id for arable farming: nl.agroconnect.codelist.operationType (CL127) (or nl.agroconnect.codelist.culturalPracticeDetail (CL293))"
+          "description": "How the practice was carried out, e.g. 1034 Full field spraying for the practice \"weed control\" (spraying, row cultivation, manual hoeing, ...). Code list: nl.agroconnect.codelist.operationTechnique (CL292), whose entries name the level-2 practices (culturalPracticeDetail) they apply to."
         },
         "status": {
           "type": "ref",

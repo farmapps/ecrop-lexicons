@@ -67,6 +67,12 @@ each field's description ("OpenAPI property name: …"):
 - `uniqueItems` and string `pattern` cannot be expressed in Lexicon.
 - Record properties that are not in the OpenAPI document are added through `RECORD_EXTRA_PROPERTIES` in the
   generator: `plot.source` and `task.source`, an optional blob with the raw remote party response the record was extracted from.
+- **The cultural practice of an operation.** `DEF_OVERRIDES` in the generator changes `operationDetails`: an optional
+  `culturalPracticeDetail` (the level-2 practice, CL293) is added after `operationType`, `technique` is documented as
+  the operation technique (CL292), and `operationType` (CL127) is no longer required. Following the operation type
+  proposal of [farmapps/codelists](https://github.com/farmapps/codelists), an operation is described by its practice
+  and technique; CL127 is their legacy translation, which writers may still add. Readers must accept operations
+  without `operationType`, and should expect older records to have only that.
 - **Code lists.** The AgroConnect code lists are referred to by their lexicon NSID from
   [farmapps/codelists](https://github.com/farmapps/codelists), not by the CLnnn ids of `ecrop.yaml`. The table is
   [tools/codelists.json](tools/codelists.json), built from a codelists checkout by `tools/build_codelists.py`:

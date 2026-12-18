@@ -57,6 +57,55 @@ RECORD_EXTRA_PROPERTIES = {
     "task": {"source": SOURCE_BLOB},
 }
 
+# Changes to shared definitions that are not in the OpenAPI document (def name -> change):
+# Properties are named as in the OpenAPI document (type, not operationType: the reserved names are renamed later).
+# - "after": property -> {name: schema}, extra properties inserted after that property;
+# - "optional": properties no longer required;
+# - "descriptions": property -> new description.
+# The cultural practice hierarchy of farmapps/codelists (docs/proposals/operationtype-lexicon) describes an
+# operation by its level-2 practice (CL293) and its technique (CL292); the operation type (CL127) becomes the
+# legacy translation of that pair. Readers of older records keep finding operationType; writers may leave it out.
+DEF_OVERRIDES = {
+    "operationDetails": {
+        "after": {"type": {"culturalPracticeDetail": {
+            "type": "ref", "ref": "#codeType",
+            "description": "What was done: the level-2 cultural practice, e.g. 402 Chemical weed control. Code list: "
+                           "nl.agroconnect.codelist.culturalPracticeDetail (CL293), whose entries name their level-1 "
+                           "practice (nl.agroconnect.codelist.culturalPractice, CL291). With technique it replaces "
+                           "operationType."}}},
+        "optional": ["type"],
+        "descriptions": {
+            "type": "The type of operation. Code list Id for arable farming: nl.agroconnect.codelist.operationType "
+                    "(CL127). Legacy: an operation is described by "
+                    "culturalPracticeDetail and technique; operationType is the CL127 code of that pair, written "
+                    "for systems that still use CL127. Optional, but readers should expect older records to have "
+                    "only operationType.",
+            "technique": "How the practice was carried out, e.g. 1034 Full field spraying for the practice \"weed control\" "
+                         "(spraying, row cultivation, manual hoeing, ...). Code list: "
+                         "nl.agroconnect.codelist.operationTechnique (CL292), whose entries name the level-2 practices "
+                         "(culturalPracticeDetail) they apply to.",
+        },
+    },
+}
+
+
+def apply_def_overrides(defs):
+    for name, change in DEF_OVERRIDES.items():
+        body = defs[name]
+        props = body["properties"]
+        for prop in [*change.get("after", {}), *change.get("optional", []), *change.get("descriptions", {})]:
+            if prop not in props:
+                raise ValueError(f"override of {name}.{prop}: no such property")
+        for after, extra in change.get("after", {}).items():
+            items = list(props.items())
+            i = [k for k, _ in items].index(after) + 1
+            if any(k in props for k in extra):
+                raise ValueError(f"override of {name}: {list(extra)} clashes with an existing property")
+            body["properties"] = props = dict(items[:i] + list(extra.items()) + items[i:])
+        body["required"] = [r for r in body.get("required", []) if r not in change.get("optional", [])]
+        for prop, desc in change.get("descriptions", {}).items():
+            props[prop]["description"] = desc
+
 # ---------------------------------------------------------------- code lists
 # The AgroConnect code lists are published as atproto record lexicons, one per list
 # (https://github.com/farmapps/codelists). Descriptions refer to the lists by their new NSID instead of the CLnnn ids
@@ -753,6 +802,7 @@ def main(spec_path, out_dir):
         target[def_name(name)] = conv.named(name, conv.file_of(name))
     core.update(CORE_EXTRA)
     geo.update(GEO_EXTRA)
+    apply_def_overrides(core)
 
     written = [
         write(out_dir, lexicon(CORE, core, f"Shared types of the AgroConnect eCrop API {version} (converted from OpenAPI).")),

@@ -39,6 +39,15 @@ while IFS=$'\t' read -r ex nsid rels; do
   fi
 done <examples/map.tsv
 
+# Positive: an operation described by its practice (CL293) and technique (CL292), without the legacy CL127 type.
+positive() {  # name, base record, jq filter
+  jq "$3" "examples/records/$2.json" >"$TMP/pos.json"
+  "$GOAT" lex validate -c "$LEX" "$TMP/pos.json" >"$TMP/pos.out" 2>&1 && ok "accepts $1" || { cat "$TMP/pos.out"; bad "accepts $1"; }
+}
+positive "operation without operationType" taskRequest '.operations[0] |= (del(.operationType)
+  | .culturalPracticeDetail = {content: "499", listId: "nl.agroconnect.codelist.culturalPracticeDetail"}
+  | .technique = {content: "1034", listId: "nl.agroconnect.codelist.operationTechnique"})'
+
 # Negative: must be rejected.
 negative() {  # name, base record, jq filter
   jq "$3" "examples/records/$2.json" >"$TMP/neg.json"
@@ -53,6 +62,7 @@ negative "missing scaleFactor"   plot_200 'del(.area.scaleFactor)'
 negative "wrong field type"      plot_200 '.plotType = 5'
 negative "missing required"      grower_200 'del(.name)'
 negative "invalid datetime"      taskRequest '.startDateTime = "12-03-2025"'
+negative "practice not a code"   taskRequest '.operations[0].culturalPracticeDetail = "499"'
 negative "wrong geometry union"  plotFeatureTopLevel_200_rfc7946 '.geometry["$type"] = "nl.agroconnect.ecrop.geo.defs#pointType"'
 negative "ring too short"        plotFeatureTopLevel_200_rfc7946 '.geometry.coordinates[0].positions |= .[0:3]'
 negative "missing required relation" plot_200 'del(.grower)'
