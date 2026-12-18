@@ -1,0 +1,66 @@
+{
+ "description": "Real codes from https://github.com/farmapps/codelists (commit 7bcab212) for the placeholder or invented codes in the ecrop.yaml examples. Applied by tools/openapi2record.py --codes after the code list mapping: <list> -> <example code> -> <record key>, or <list>/<record key> when the code belongs in another list. examples/openapi/ stays verbatim upstream.",
+ "codes": {
+  "fieldPhase": {
+   "string": "1",
+   "REGULAR": "1"
+  },
+  "cropProductionPurpose": {
+   "string": "003"
+  },
+  "cultivationOrder": {
+   "string": "1"
+  },
+  "growthEnvironment": {
+   "string": "1",
+   "SOILLESS": "growthMedium/3"
+  },
+  "growthMedium": {
+   "string": "1"
+  },
+  "rvoUseTitle": {
+   "string": "1"
+  },
+  "soilTextureClass": {
+   "CLAY": "7"
+  },
+  "cropType": {
+   "Solanum lycopersicum": "2030302"
+  },
+  "cropVariety": {
+   "01201": "10121",
+   "Merlice": "15709"
+  },
+  "operationType": {
+   "SPRAYING": "80190"
+  },
+  "trackTillage": {
+   "SPRAYING": "operationType/80274"
+  },
+  "allocationType": {
+   "MINERAL": "FERTIL",
+   "RAINWATER": "waterType/RAIN",
+   "ELECTRICITY_CONSUMED": "cropFieldCharacteristic/500068",
+   "NATURAL_GAS_CONSUMED": "cropFieldCharacteristic/500071"
+  },
+  "unit": {
+   "WEE": "week",
+   "l": "L"
+  },
+  "nutrient": {
+   "N": "N-total"
+  }
+ },
+ "notMapped": {
+  "cropFieldCharacteristic": {
+   "GREENHOUSE_AREA": "footprint question, no CL265 code",
+   "GROWING_PERIOD": "footprint question, no CL265 code",
+   "GROWING_SYSTEM": "footprint question, no CL265 code",
+   "TRANSPORT_DISTANCE": "footprint question, no CL265 code",
+   "WASTE_TREATMENT": "footprint question, no CL265 code"
+  },
+  "allocationType": {
+   "PACKAGING": "additional product type, no code in CL271 or CL034 (auxiliaryProduct)"
+  }
+ }
+}

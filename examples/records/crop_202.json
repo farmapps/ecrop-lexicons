@@ -16,20 +16,20 @@
   },
   "region": "string",
   "useTitle": {
-    "content": "string",
+    "content": "1",
     "listId": "nl.agroconnect.codelist.rvoUseTitle"
   },
   "productionType": {
-    "content": "string",
+    "content": "1",
     "listId": "nl.agroconnect.codelist.cultivationOrder"
   },
   "productionPurpose": {
-    "content": "string",
+    "content": "003",
     "listId": "nl.agroconnect.codelist.cropProductionPurpose"
   },
   "productionSequence": "MAIN_CROP",
   "regularOrOrganic": {
-    "content": "string",
+    "content": "1",
     "listId": "nl.agroconnect.codelist.fieldPhase"
   },
   "netArea": {
@@ -41,11 +41,11 @@
     }
   },
   "growEnvironment": {
-    "content": "string",
+    "content": "1",
     "listId": "nl.agroconnect.codelist.growthEnvironment"
   },
   "growMedium": {
-    "content": "string",
+    "content": "1",
     "listId": "nl.agroconnect.codelist.growthMedium"
   },
   "trackTillage": false,
@@ -57,7 +57,7 @@
         "listId": "nl.agroconnect.codelist.cropType"
       },
       "variety": {
-        "content": "01201",
+        "content": "10121",
         "listId": "nl.agroconnect.codelist.cropVariety"
       }
     }
@@ -87,15 +87,15 @@
         }
       },
       "regularOrOrganic": {
-        "content": "REGULAR",
+        "content": "1",
         "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       }
     },
@@ -123,15 +123,15 @@
         }
       },
       "regularOrOrganic": {
-        "content": "REGULAR",
+        "content": "1",
         "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       }
     }

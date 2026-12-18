@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Convert an eCrop OpenAPI JSON instance into an atproto record of the generated Lexicons.
 
-Usage: openapi2record.py <lexicons dir> <record nsid> <instance.json|-> [relation=at-uri ...]
+Usage: openapi2record.py [--codes codes.json] <lexicons dir> <record nsid> <instance.json|-> [relation=at-uri ...]
+
+--codes replaces codes after the code list mapping (examples/codes.json: real codes for the invented
+codes of the ecrop.yaml examples): {"codes": {<list>: {<code>: <record key> | <list>/<record key>}}}.
 
 Relations (e.g. grower=at://did:plc:.../nl.agroconnect.ecrop.grower/3k...) are not part of the
 eCrop payload, they come from the API path; pass them as extra arguments. A relation that is an
@@ -31,6 +34,9 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "codelists.js
     CODELISTS = json.load(_fh)
 # nl.agroconnect.codelist.cl020, nl.agroconnect.cl127, nl.cl405, cl902, and the typo nl.agroconnect.codelist.c300
 OLD_CODELIST_ID = re.compile(r"(?:nl\.(?:agr?o?connect\.)?(?:codelist\.)?)?[cC][lL]?(\d{3})")
+
+
+CODES = {}  # --codes table
 
 
 def map_codelists(data):
@@ -159,6 +165,25 @@ class Converter:
         return out
 
 
+def replace_codes(data, table):
+    """Replace codes of code list references (list = last NSID segment) by the table; a value list/key moves it."""
+    if isinstance(data, list):
+        return [replace_codes(d, table) for d in data]
+    if not isinstance(data, dict):
+        return data
+    data = {k: replace_codes(v, table) for k, v in data.items()}
+    for field in ("listId", "schemeId"):
+        nsid = data.get(field)
+        if isinstance(nsid, str) and nsid.startswith(CODELISTS["prefix"] + "."):
+            new = table.get(nsid.rsplit(".", 1)[1], {}).get(data.get("content"))
+            if new:
+                lst, _, key = new.rpartition("/")
+                if lst:
+                    data[field] = f"{CODELISTS['prefix']}.{lst}"
+                data["content"] = key
+    return data
+
+
 def main(lex_dir, record_nsid, path, *relations):
     catalog = Catalog(lex_dir)
     data = json.load(sys.stdin if path == "-" else open(path))
@@ -169,6 +194,8 @@ def main(lex_dir, record_nsid, path, *relations):
     if isinstance(data.get("id"), dict) and not keeps_id:  # server assigned PrimaryId
         data.pop("id")
     data = map_codelists(data)
+    if CODES:
+        data = replace_codes(data, CODES)
     record = {"$type": record_nsid, **Converter(catalog).convert(data, record_schema, record_nsid)}
     for rel in relations:
         prop, _, uri = rel.partition("=")
@@ -184,6 +211,12 @@ def main(lex_dir, record_nsid, path, *relations):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4:
+    args = sys.argv[1:]
+    CODES = {}
+    if args[:1] == ["--codes"]:
+        with open(args[1]) as fh:
+            CODES = json.load(fh)["codes"]
+        args = args[2:]
+    if len(args) < 3:
         sys.exit(__doc__)
-    main(*sys.argv[1:])
+    main(*args)

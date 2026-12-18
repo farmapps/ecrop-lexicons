@@ -22,12 +22,12 @@
       "startDateTime": "2025-03-12T08:30:00+02:00",
       "endDateTime": "2025-03-12T11:10:00+02:00",
       "operationType": {
-        "content": "SPRAYING",
+        "content": "80190",
         "listId": "nl.agroconnect.codelist.operationType"
       },
       "technique": {
-        "content": "SPRAYING",
-        "listId": "nl.agroconnect.codelist.trackTillage"
+        "content": "80274",
+        "listId": "nl.agroconnect.codelist.operationType"
       },
       "status": "COMPLETED",
       "area": {
@@ -62,15 +62,15 @@
         }
       },
       "regularOrOrganic": {
-        "content": "REGULAR",
+        "content": "1",
         "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "country": {
@@ -102,15 +102,15 @@
         }
       },
       "regularOrOrganic": {
-        "content": "REGULAR",
+        "content": "1",
         "listId": "nl.agroconnect.codelist.fieldPhase"
       },
       "localSoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "regulatorySoilType": {
-        "content": "CLAY",
+        "content": "7",
         "listId": "nl.agroconnect.codelist.soilTextureClass"
       },
       "country": {

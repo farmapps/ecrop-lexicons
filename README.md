@@ -133,3 +133,10 @@ GOAT=/path/to/goat tests/run.sh
 `examples/openapi/` holds the examples taken from the OpenAPI document. `examples/records/` holds them converted to
 records, and `examples/map.tsv` says which record type each example is validated against and which relation
 URIs (placeholders in `did:example:farm`) are added to it.
+
+The examples in `ecrop.yaml` use placeholder or invented codes (`"string"`, `CLAY`, `SPRAYING`). The records use real
+codes from the code lists instead: [examples/codes.json](examples/codes.json) maps each one to a record key, or to a
+code in another list when the example put it in the wrong one (`RAINWATER` in CL271 becomes `waterType/RAIN`). It is
+applied with `openapi2record.py --codes`; `examples/openapi/` stays as upstream. Six codes have no equivalent in the
+code lists and are kept: the footprint question codes (`GREENHOUSE_AREA`, `GROWING_PERIOD`, `GROWING_SYSTEM`,
+`TRANSPORT_DISTANCE`, `WASTE_TREATMENT`) and the additional product type `PACKAGING` (see `notMapped`).

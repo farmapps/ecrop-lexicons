@@ -57,11 +57,11 @@
     "plantSpecies": {
       "scaleFactor": 0,
       "species": {
-        "content": "Solanum lycopersicum",
+        "content": "2030302",
         "listId": "nl.agroconnect.codelist.cropType"
       },
       "variety": {
-        "content": "Merlice",
+        "content": "15709",
         "listId": "nl.agroconnect.codelist.cropVariety"
       },
       "percentageInMix": 100
@@ -73,8 +73,8 @@
           "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "codeValue": {
-          "content": "SOILLESS",
-          "listId": "nl.agroconnect.codelist.growthEnvironment"
+          "content": "3",
+          "listId": "nl.agroconnect.codelist.growthMedium"
         }
       }
     ]
@@ -127,7 +127,7 @@
           "scaleFactor": 0,
           "content": 40,
           "unitCode": {
-            "content": "WEE",
+            "content": "week",
             "listId": "nl.agroconnect.codelist.unit"
           }
         }
@@ -191,7 +191,7 @@
           "name": "Kalkammonsalpeter 27"
         },
         "fertilizerType": {
-          "content": "MINERAL",
+          "content": "FERTIL",
           "listId": "nl.agroconnect.codelist.allocationType"
         },
         "quantity": {
@@ -207,7 +207,7 @@
             "nutrient": {
               "thirdPartyIds": [
                 {
-                  "content": "N",
+                  "content": "N-total",
                   "schemeId": "nl.agroconnect.codelist.nutrient"
                 }
               ],
@@ -231,8 +231,8 @@
     "energyProductionAndConsumption": [
       {
         "energyType": {
-          "content": "ELECTRICITY_CONSUMED",
-          "listId": "nl.agroconnect.codelist.allocationType"
+          "content": "500068",
+          "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "quantity": {
           "scaleFactor": 0,
@@ -245,8 +245,8 @@
       },
       {
         "energyType": {
-          "content": "NATURAL_GAS_CONSUMED",
-          "listId": "nl.agroconnect.codelist.allocationType"
+          "content": "500071",
+          "listId": "nl.agroconnect.codelist.cropFieldCharacteristic"
         },
         "quantity": {
           "scaleFactor": 0,
@@ -264,8 +264,8 @@
     "waterConsumptions": [
       {
         "waterConsumptionType": {
-          "content": "RAINWATER",
-          "listId": "nl.agroconnect.codelist.allocationType"
+          "content": "RAIN",
+          "listId": "nl.agroconnect.codelist.waterType"
         },
         "quantity": {
           "scaleFactor": 0,

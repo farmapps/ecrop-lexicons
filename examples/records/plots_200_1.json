@@ -19,15 +19,15 @@
     }
   },
   "regularOrOrganic": {
-    "content": "REGULAR",
+    "content": "1",
     "listId": "nl.agroconnect.codelist.fieldPhase"
   },
   "localSoilType": {
-    "content": "CLAY",
+    "content": "7",
     "listId": "nl.agroconnect.codelist.soilTextureClass"
   },
   "regulatorySoilType": {
-    "content": "CLAY",
+    "content": "7",
     "listId": "nl.agroconnect.codelist.soilTextureClass"
   },
   "country": {
